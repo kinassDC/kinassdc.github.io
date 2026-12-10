@@ -130,7 +130,7 @@ const grouppedHeadings = headings.reduce((array, heading) => {
     <!-- 右侧：文章容器 -->
     <article class="site-surface flex-1 min-w-0 max-w-4xl px-4 sm:px-8 py-8">
       <!-- 文章正文 -->
-      <div class="article-prose prose prose-base prose-slate prose-sm max-w-none">
+      <div class="article-prose prose prose-slate max-w-none">
         <Content />
       </div>
 
@@ -193,7 +193,7 @@ const grouppedHeadings = headings.reduce((array, heading) => {
 
       <!-- 分享按钮（可选） -->
       <div class="mt-12 pt-8 border-t border-slate-200">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
           <a
             href="/"
             class="inline-flex items-center gap-2 text-slate-600 hover:text-blue-600 transition-colors"
@@ -220,7 +220,7 @@ const grouppedHeadings = headings.reduce((array, heading) => {
 </MainLayout>
 
 <style>
-  .article-prose { overflow-wrap: anywhere; }
+  .article-prose { overflow-wrap: anywhere; line-height: 1.8; }
   .article-prose :global(table) { display: block; max-width: 100%; overflow-x: auto; }
   /* 目录样式 */
   #toc-sidebar {
