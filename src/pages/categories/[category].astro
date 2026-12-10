@@ -51,7 +51,7 @@ const allCategories = [...new Set(allPosts.map(post => post.data.category))].sor
     </nav>
 
     <!-- 分类头部 -->
-    <header class="mb-12">
+    <header class="page-heading mb-10">
       <div class="inline-flex items-center gap-3 mb-4">
         <div class="h-px w-12 bg-blue-600"></div>
         <span class="text-blue-600 text-sm font-black uppercase tracking-[0.3em]">Category</span>
@@ -66,15 +66,14 @@ const allCategories = [...new Set(allPosts.map(post => post.data.category))].sor
     </header>
 
     <!-- 分类导航 -->
-    <div class="flex flex-wrap gap-2 mb-12 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+    <div class="site-surface mb-10 p-5 flex flex-wrap items-center gap-2">
       <span class="text-xs font-black text-slate-400 uppercase tracking-wider px-2">浏览分类：</span>
       {allCategories.map(cat => (
         <a
-          href={`/categories/${cat}`}
-          class={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider transition-all ${
+          href={`/categories/${cat}`} aria-current={cat === category ? "page" : undefined}
+          class={`archive-category filter-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider transition-all ${
             cat === category
-              ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30'
-              : 'bg-white border border-slate-200 text-slate-600 hover:border-blue-500 hover:text-blue-600 hover:bg-blue-50'
+              ? 'chip-current' : ''
           }`}
         >
           {cat}
@@ -87,24 +86,24 @@ const allCategories = [...new Set(allPosts.map(post => post.data.category))].sor
       <div class="space-y-4">
         {categoryPosts.map((post, index) => (
           <article
-            class="group relative p-6 bg-white border border-slate-100 rounded-2xl hover:border-blue-500/30 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-500 animate-fade-up"
+            class="site-surface group relative p-5 sm:p-6 animate-fade-up"
             style={`animation-delay: ${index * 0.08}s; opacity: 0;`}
           >
             <div class="flex flex-col sm:flex-row sm:items-center gap-4">
               <!-- 日期 -->
               <div class="flex items-center gap-3 min-w-[140px]">
-                <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex flex-col items-center justify-center shadow-lg shadow-blue-500/20">
-                  <span class="text-white text-xl font-black leading-none">
+                <div class="site-date w-14 h-14 rounded-xl flex flex-col items-center justify-center">
+                  <span class="text-xl font-bold leading-none">
                     {post.pubDate.getDate()}
                   </span>
-                  <span class="text-blue-100 text-[10px] font-black uppercase tracking-wider leading-none mt-1">
+                  <span class="text-[10px] font-black uppercase tracking-wider leading-none mt-1">
                     {post.pubDate.toLocaleDateString('zh-CN', { month: 'short' })}
                   </span>
                 </div>
               </div>
 
               <!-- 文章内容 -->
-              <div class="flex-1">
+              <div class="flex-1 min-w-0">
                 <a href={`/blog/${post.slug}`} class="block group/title">
                   <h3 class="text-xl font-bold text-slate-900 group-hover/title:text-blue-600 transition-colors mb-2">
                     {post.title}
@@ -113,8 +112,8 @@ const allCategories = [...new Set(allPosts.map(post => post.data.category))].sor
                 <p class="text-slate-500 text-sm line-clamp-2 mb-3">
                   {post.description}
                 </p>
-                <div class="flex items-center gap-3">
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-blue-600 rounded-lg text-[10px] font-black uppercase tracking-wider">
+                <div class="flex items-center gap-3 flex-wrap">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 archive-category rounded-lg text-[10px] font-black uppercase tracking-wider">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                     </svg>
@@ -125,7 +124,7 @@ const allCategories = [...new Set(allPosts.map(post => post.data.category))].sor
                       {post.tags.slice(0, 3).map(tag => (
                         <a
                           href={`/tags/${tag}`}
-                          class="text-[11px] text-slate-400 hover:text-blue-600 transition-colors cursor-pointer"
+                          class="keyword-chip text-[11px]"
                         >
                           #{tag}
                         </a>
@@ -138,7 +137,7 @@ const allCategories = [...new Set(allPosts.map(post => post.data.category))].sor
               <!-- 箭头 -->
               <a
                 href={`/blog/${post.slug}`}
-                class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-50 text-slate-400 group-hover:bg-blue-500 group-hover:text-white transition-all duration-300 group-hover:scale-110"
+                class="site-icon w-10 h-10 shrink-0 flex items-center justify-center rounded-xl"
               >
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />

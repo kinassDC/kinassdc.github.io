@@ -1,21 +1,71 @@
+/* One palette for the blog. Blue is interactive; lilac and sage classify content. */
 .pai-site {
-  --site-canvas:#fafafa;
-  --sky-panel:#d9f0ff;
-  --sky-border:#cce5f5;
-  --action-bg:#afe0ff;
-  --action-ink:#123e5d;
-  --tag-bg:#f2ebf9;
-  --tag-hover:#e8dcf3;
-  --tag-ink:#6a4680;
-  --category-bg:#e8f3ed;
-  --category-ink:#2d6251;
-  background:var(--site-canvas);
+  --site-canvas: #fafafa;
+  --site-surface: #fff;
+  --site-ink: #243244;
+  --site-muted: #4c5968;
+  --site-accent: #176091;
+  --site-card-radius: 1.25rem;
+  --sky-panel: #d9f0ff;
+  --sky-wash: #eef8ff;
+  --sky-border: #cce5f5;
+  --action-bg: #afe0ff;
+  --action-hover: #a9dcff;
+  --action-ink: #123e5d;
+  --tag-bg: #f2ebf9;
+  --tag-hover: #e8dcf3;
+  --tag-ink: #6a4680;
+  --tag-line: #dfd1ec;
+  --category-bg: #e8f3ed;
+  --category-hover: #d7ebdf;
+  --category-ink: #2d6251;
+  --category-line: #cee5d7;
+  background: var(--site-canvas);
+  color: var(--site-ink);
 }
-.pai-site .archive-heading { background:var(--sky-panel); border:1px solid var(--sky-border); border-radius:1.5rem; padding:clamp(1.5rem,4vw,2.6rem) 1rem; }
-.pai-site .archive-search-action { background:var(--action-bg); color:var(--action-ink); }
-.pai-site .archive-search-action:hover { background:#a9dcff; }
-.pai-site .archive-category { color:var(--category-ink); background:var(--category-bg); border-color:#d3e7dc; }
-.pai-site .keyword-chip { color:var(--tag-ink); background:var(--tag-bg); border-radius:.35rem; display:inline-flex; padding:.18rem .45rem; }
-.pai-site .keyword-chip:hover { color:var(--tag-ink); background:var(--tag-hover); text-decoration:underline !important; }
 
-.pai-site .site-footer { background:#fff; border-top-color:var(--sky-border); }
+.pai-site :is(.site-surface, .page-heading, .article-heading) {
+  background: var(--site-surface);
+  border: 1px solid var(--sky-border);
+  border-radius: var(--site-card-radius);
+  box-shadow: none;
+}
+.pai-site .page-heading { padding: clamp(1.45rem, 4vw, 2.7rem) clamp(1rem, 4vw, 2rem); text-align: center; }
+.pai-site .page-heading h1 {
+  color: var(--site-ink);
+  font-size: clamp(1.9rem, 6vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.pai-site .page-heading p { color: var(--site-muted); }
+.pai-site .page-heading .bg-blue-600 { background: var(--sky-border); }
+.pai-site .page-heading .text-blue-600 { color: var(--site-accent); }
+.pai-site :is(.article-heading, .article-grid) { width: min(100% - 2rem, 69rem); margin-inline: auto; }
+.pai-site .article-heading { margin-top: clamp(1.25rem, 4vw, 3rem); }
+.pai-site .article-heading h1 { color: var(--site-ink); font-size: clamp(1.9rem, 5vw, 2.8rem); overflow-wrap: anywhere; }
+.pai-site article.site-surface { min-width: 0; }
+.pai-site :is(.site-surface, .article-heading) h3 { overflow-wrap: anywhere; }
+.pai-site article.group.site-surface:hover { border-color: #87c2e6; }
+.pai-site :is(.archive-search-action, .site-action) { background: var(--action-bg); color: var(--action-ink); }
+.pai-site :is(.archive-search-action, .site-action):hover { background: var(--action-hover); color: var(--action-ink); }
+.pai-site :is(.site-date, .site-icon) { background: var(--sky-wash); color: var(--site-accent); }
+.pai-site :is(a, button).site-icon:hover { background: var(--sky-panel); color: var(--action-ink); }
+
+.pai-site .archive-category { color: var(--category-ink); background: var(--category-bg); border-color: var(--category-line); }
+.pai-site a.archive-category:hover { color: var(--category-ink); background: var(--category-hover); border-color: var(--category-line); }
+.pai-site .keyword-chip {
+  color: var(--tag-ink);
+  background: var(--tag-bg);
+  border-color: var(--tag-line);
+  border-radius: .45rem;
+  display: inline-flex;
+  padding: .18rem .45rem;
+  overflow-wrap: anywhere;
+}
+.pai-site .keyword-chip:hover { color: var(--tag-ink); background: var(--tag-hover); border-color: var(--tag-line); text-decoration: underline; }
+.pai-site .filter-chip { padding: .35rem .65rem; border: 1px solid transparent; }
+.pai-site .filter-chip.chip-current { border-color: currentColor; font-weight: 750; }
+.pai-site .keyword-chip.chip-current { background: var(--tag-hover); }
+.pai-site .archive-category.chip-current { background: var(--category-hover); }
+.pai-site .site-footer { background: var(--site-surface); border-top-color: var(--sky-border); }
+.pai-site :is(a, button, input):focus-visible { outline: 2px solid var(--site-accent); outline-offset: 2px; }

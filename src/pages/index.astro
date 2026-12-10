@@ -105,7 +105,7 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
 </MainLayout>
 
 <style>
-  .home-shell { --ink:#243244; --muted:#4c5968; --accent:#176091; --line:var(--sky-border); --card-surface:#fff; color:var(--ink); width:min(100% - 2rem, 69rem); margin-inline:auto; padding-block:clamp(1.75rem, 5vw, 4.5rem) 4rem; }
+  .home-shell { --ink:var(--site-ink); --muted:var(--site-muted); --accent:var(--site-accent); --line:var(--sky-border); --card-surface:var(--site-surface); color:var(--ink); width:min(100% - 2rem, 69rem); margin-inline:auto; padding-block:clamp(1.75rem, 5vw, 4.5rem) 4rem; }
   .home-hero { display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, .75fr); align-items:stretch; gap:clamp(.75rem,3vw,2.5rem); padding:clamp(1.2rem,3.6vw,2.75rem); border:1px solid var(--line); border-radius:clamp(1.3rem,3vw,2rem); background:var(--card-surface); box-shadow:none; }
   .hero-copy { align-self:center; }
   .home-kicker { display:flex; align-items:center; gap:.6rem; color:var(--accent); font-size:.72rem; font-weight:700; letter-spacing:.12em; }
@@ -117,7 +117,7 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
   .home-link { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; min-height:44px; padding:.56rem 1.05rem; border-radius:.68rem; border:1px solid transparent; font-size:.92rem; line-height:1.4; font-weight:700; cursor:pointer; }
   .home-link svg { width:1rem; height:1rem; }
   .primary-link { background:var(--action-bg); border-color:#a2d6f5; color:var(--action-ink); }
-  .primary-link:hover { background:#a9dcff; }
+  .primary-link:hover { background:var(--action-hover); }
   .secondary-link { background:#fff; color:var(--ink); border-color:#d3e1eb; }
   .secondary-link:hover { background:#eef8ff; }
   .secondary-link:disabled { cursor:wait; opacity:.65; }

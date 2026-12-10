@@ -6,7 +6,7 @@ import MainLayout from '../layouts/MainLayout.astro';
 <MainLayout title="关于我 - 派小站">
   <section class="max-w-4xl mx-auto px-4 py-8">
     <!-- 页面标题 -->
-    <header class="text-center mb-16">
+    <header class="page-heading mb-10">
       <div class="inline-flex items-center gap-3 mb-4">
         <div class="h-px w-12 bg-blue-600"></div>
         <span class="text-blue-600 text-sm font-black uppercase tracking-[0.3em]">About</span>
@@ -22,12 +22,12 @@ import MainLayout from '../layouts/MainLayout.astro';
 
     <!-- 个人介绍卡片 -->
     <div class="relative mb-16">
-      <div class="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 rounded-3xl blur-3xl"></div>
-      <div class="relative bg-white border border-slate-100 rounded-3xl p-8 lg:p-12 shadow-xl">
+
+      <div class="site-surface p-6 sm:p-8 lg:p-12">
         <div class="flex flex-col md:flex-row gap-8 items-start">
           <!-- 头像/Logo -->
           <div class="flex-shrink-0">
-            <img src="/avatar.png" alt="头像" class="w-32 h-32 rounded-2xl shadow-lg object-cover" />
+            <img src="/avatar.png" alt="头像" class="w-32 h-32 rounded-2xl object-cover" />
           </div>
 
           <!-- 介绍文字 -->
@@ -56,11 +56,11 @@ import MainLayout from '../layouts/MainLayout.astro';
       </h2>
       <div class="grid md:grid-cols-3 gap-6">
         <!-- 编程 -->
-        <div class="group relative overflow-hidden bg-white border border-slate-100 rounded-2xl p-6 hover:border-blue-500/30 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-500">
-          <div class="absolute top-0 right-0 w-24 h-24 bg-blue-50 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
+        <div class="site-surface group p-6">
+
           <div class="relative z-10">
-            <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-              <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <div class="w-12 h-12 site-icon rounded-xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-current" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
               </svg>
             </div>
@@ -72,11 +72,11 @@ import MainLayout from '../layouts/MainLayout.astro';
         </div>
 
         <!-- 音乐 -->
-        <div class="group relative overflow-hidden bg-white border border-slate-100 rounded-2xl p-6 hover:border-purple-500/30 hover:shadow-xl hover:shadow-purple-500/5 transition-all duration-500">
-          <div class="absolute top-0 right-0 w-24 h-24 bg-purple-50 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
+        <div class="site-surface group p-6">
+
           <div class="relative z-10">
-            <div class="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-              <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <div class="w-12 h-12 site-icon rounded-xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-current" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
               </svg>
             </div>
@@ -88,11 +88,11 @@ import MainLayout from '../layouts/MainLayout.astro';
         </div>
 
         <!-- 摄影 -->
-        <div class="group relative overflow-hidden bg-white border border-slate-100 rounded-2xl p-6 hover:border-cyan-500/30 hover:shadow-xl hover:shadow-cyan-500/5 transition-all duration-500">
-          <div class="absolute top-0 right-0 w-24 h-24 bg-cyan-50 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
+        <div class="site-surface group p-6">
+
           <div class="relative z-10">
-            <div class="w-12 h-12 bg-cyan-500 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-              <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <div class="w-12 h-12 site-icon rounded-xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-current" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
@@ -115,7 +115,7 @@ import MainLayout from '../layouts/MainLayout.astro';
         </svg>
         我的信念
       </h2>
-      <div class="bg-gradient-to-br from-slate-50 to-blue-50 border border-slate-100 rounded-3xl p-8 lg:p-12">
+      <div class="site-surface p-6 sm:p-8 lg:p-12">
         <blockquote class="text-xl lg:text-2xl text-slate-700 leading-relaxed text-center font-medium">
           生命终有尽头，而我相信<span class="text-blue-600 font-black">活着的意义，是追寻永恒</span>。
         </blockquote>
@@ -139,7 +139,7 @@ import MainLayout from '../layouts/MainLayout.astro';
         <!-- QQ -->
         <a
           href="tencent://message/?uin=3458651538"
-          class="group relative overflow-hidden bg-white border border-slate-100 rounded-2xl p-6 hover:border-blue-500/30 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-500 flex items-center gap-6"
+          class="site-surface group p-6 flex items-center gap-6"
         >
           <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
             <svg class="w-8 h-8 text-blue-500" viewBox="0 0 24 24" fill="currentColor">
@@ -160,7 +160,7 @@ import MainLayout from '../layouts/MainLayout.astro';
           href="https://github.com/kinassdc"
           target="_blank"
           rel="noopener noreferrer"
-          class="group relative overflow-hidden bg-white border border-slate-100 rounded-2xl p-6 hover:border-slate-700/30 hover:shadow-xl hover:shadow-slate-500/5 transition-all duration-500 flex items-center gap-6"
+          class="site-surface group p-6 flex items-center gap-6"
         >
           <div class="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
             <svg class="w-8 h-8 text-slate-700" fill="currentColor" viewBox="0 0 24 24">
@@ -187,7 +187,7 @@ import MainLayout from '../layouts/MainLayout.astro';
       <div class="mt-8 flex justify-center">
         <a
           href="/"
-          class="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 text-white rounded-full text-sm font-black uppercase tracking-wider hover:bg-blue-600 transition-colors"
+          class="inline-flex items-center gap-2 px-6 py-3 site-action rounded-full text-sm font-bold"
         >
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
