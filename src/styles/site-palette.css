@@ -69,3 +69,23 @@
 .pai-site .archive-category.chip-current { background: var(--category-hover); }
 .pai-site .site-footer { background: var(--site-surface); border-top-color: var(--sky-border); }
 .pai-site :is(a, button, input):focus-visible { outline: 2px solid var(--site-accent); outline-offset: 2px; }
+
+.pai-site [data-tag-tone="sky"] {
+  --tag-bg: #e7f4fd;
+  --tag-hover: #d3ebfa;
+  --tag-ink: #245576;
+  --tag-line: #c4e1f2;
+}
+.pai-site [data-tag-tone="rose"] {
+  --tag-bg: #faeef0;
+  --tag-hover: #f3e0e5;
+  --tag-ink: #7a4356;
+  --tag-line: #ecd5dd;
+}
+.pai-site [data-tag-tone="neutral"] {
+  --tag-bg: #eef1f4;
+  --tag-hover: #e1e7ee;
+  --tag-ink: #48596b;
+  --tag-line: #d7e0e9;
+}
+/* Lilac intentionally inherits the original tag palette. */
