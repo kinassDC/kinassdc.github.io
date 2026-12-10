@@ -35,21 +35,7 @@ const { placeholder = "搜索文章..." } = Astro.props;
 <style>
   .search-box-container {
     position: relative;
-    width: 16rem;
-    transition: width 200ms ease-in-out;
-  }
-
-  .search-box-container:focus-within {
-    width: 20rem;
-  }
-
-  @media (max-width: 767px) {
-    .search-box-container {
-      width: 100%;
-    }
-
-    .search-box-container:focus-within {
-      width: 100%;
-    }
+    width: 100%;
+    min-width: 0;
   }
 </style>

@@ -1,98 +1,27 @@
 ---
 import SearchBox from './SearchBox.astro';
 import MobileMenu from './MobileMenu.astro';
-
-// 获取当前路径用于高亮
-const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
-
-// 导航链接配置
-const navLinks = [
-  { href: '/posts', label: '归档' },
-  { href: '/about', label: '关于' },
-];
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [{href:'/',label:'首页'},{href:'/posts',label:'归档'},{href:'/about',label:'关于'}];
+const selected = (href: string) => current === href || (href === '/posts' && /^\/(blog|tags|categories)\//.test(current));
 ---
-
-<!-- 主导航栏 -->
-<nav
-  class="flex justify-between items-center py-4 max-w-5xl mx-auto px-6"
-  role="navigation"
-  aria-label="主导航"
->
-  <!-- Logo -->
-  <a
-    href="/"
-    class="relative group flex-shrink-0"
-    aria-label="返回首页"
-  >
-    <img
-      src="/favicon.ico"
-      alt="Logo"
-      width="40"
-      height="40"
-      class="hover:opacity-80 transition-opacity duration-200 active:scale-95"
-    />
+<nav class="site-nav" aria-label="主导航">
+  <a class="brand-mark" href="/" aria-label="派小站首页">
+    <img src="/pai-logo.svg" alt="" width="38" height="38" /> <span>派小站</span>
   </a>
-
-  <!-- 桌面端：搜索框 + 导航链接 -->
-  <div class="hidden md:flex items-center gap-6 flex-1 justify-center">
-    <SearchBox placeholder="搜索文章..." />
-  </div>
-
-  <!-- 桌面端导航链接 -->
-  <div class="hidden md:flex items-center gap-8">
-    {navLinks.map((link) => (
-      <a
-        href={link.href}
-        class={`nav-link relative text-sm font-medium px-3 py-2 transition-colors duration-200 active:scale-95 ${
-          currentPath === link.href
-            ? 'text-blue-600'
-            : 'text-slate-600 hover:text-blue-600'
-        }`}
-        aria-current={currentPath === link.href ? 'page' : undefined}
-      >
-        {link.label}
-      </a>
-    ))}
-  </div>
-
-  <!-- 移动端菜单按钮 -->
+  <div class="site-search"><SearchBox placeholder="搜索文章..." /></div>
+  <div class="nav-links">{links.map(({href,label})=><a href={href} aria-current={selected(href) ? 'page' : undefined}>{label}</a>)}</div>
   <MobileMenu />
 </nav>
-
 <style>
-  /* 下划线指示器动画 */
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 2px;
-    background: #2563eb;
-    width: 0%;
-    transition: width 300ms ease-out;
-  }
-
-  .nav-link[aria-current="page"]::after,
-  .nav-link:hover::after {
-    width: 100%;
-  }
-
-  /* 键盘聚焦样式 */
-  a:focus-visible,
-  button:focus-visible,
-  input:focus-visible {
-    outline: 2px solid #3b82f6;
-    outline-offset: 2px;
-  }
-
-  /* 触摸目标最小尺寸 */
-  @media (max-width: 767px) {
-    a {
-      min-width: 44px;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-  }
+  :global(header:has(> .site-nav)){background:#fbfdff;border-bottom-color:var(--sky-border)}
+  .site-nav{width:min(100% - 2rem,69rem);min-height:68px;margin-inline:auto;display:grid;grid-template-columns:1fr minmax(0,19rem) 1fr;align-items:center;gap:1rem}
+  .brand-mark{display:inline-flex;align-items:center;gap:.55rem;justify-self:start;font-weight:800;color:#243244}
+  .nav-links{display:flex;justify-content:flex-end;gap:.2rem}
+  .nav-links a{padding:.68rem .85rem;border-radius:.65rem;color:#3f5669;font-size:.9rem;font-weight:700}
+  .nav-links a[aria-current="page"],.nav-links a:hover{color:#12527d;background:var(--sky-panel)}
+  .site-search :global(.search-input){width:100%;background:#f3faff;border-color:#d0e7f6}
+  .site-search :global(.search-input:focus){width:100%;border-color:#67a9d4}
+  .site-nav a:focus-visible{outline:2px solid #176091;outline-offset:3px}
+  @media(max-width:767px){.site-nav{min-height:58px;grid-template-columns:1fr auto}.site-search,.nav-links{display:none}.brand-mark img{width:35px;height:35px}}
 </style>

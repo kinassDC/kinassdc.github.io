@@ -545,5 +545,11 @@
 }
 
 .animate-fade-up {
-  animation: fade-up 600ms ease-out;
+  animation: fade-up 600ms ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+    opacity: 1 !important;
+  }
 }
