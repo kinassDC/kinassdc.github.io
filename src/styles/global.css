@@ -545,5 +545,13 @@
 }
 
 .animate-fade-up {
-  animation: fade-up 600ms ease-out;
+  animation: fade-up 600ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+    /* 归档分类和标签卡片带有内联的初始透明度。 */
+    opacity: 1 !important;
+  }
 }
