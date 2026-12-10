@@ -3,7 +3,7 @@ import SearchBox from './SearchBox.astro';
 import MobileMenu from './MobileMenu.astro';
 
 // 获取当前路径用于高亮
-const currentPath = Astro.url.pathname;
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 // 导航链接配置
 const navLinks = [
@@ -14,7 +14,7 @@ const navLinks = [
 
 <!-- 主导航栏 -->
 <nav
-  class="flex justify-between items-center py-4 max-w-5xl mx-auto px-6 animate-fade-in-down"
+  class="flex justify-between items-center py-4 max-w-5xl mx-auto px-6"
   role="navigation"
   aria-label="主导航"
 >
