@@ -1,218 +1,171 @@
 ---
-import '../styles/global.css';
 import MainLayout from '../layouts/MainLayout.astro';
+import { getLeanPosts } from '../lib/blog';
+
+const posts = await getLeanPosts();
+// Match the static /api/posts/[page].json pagination.
+const pageSize = 9;
+const firstPage = posts.slice(0, pageSize);
+const formatter = new Intl.DateTimeFormat('zh-CN', {
+  year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
+});
+const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURIComponent).join('/')}`;
 ---
 <MainLayout>
-  <!-- 极简装饰背景 -->
-  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <div class="absolute top-[-20%] right-[-10%] w-[800px] h-[800px] bg-gradient-to-br from-slate-100/40 to-transparent rounded-full blur-3xl"></div>
-    <div class="absolute bottom-[-10%] left-[-5%] w-[600px] h-[600px] bg-gradient-to-tr from-slate-50/60 to-transparent rounded-full blur-3xl"></div>
+  <div class="home-shell">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="hero-copy">
+        <p class="home-kicker"><span aria-hidden="true"></span> 个人博客 · PERSONAL BLOG</p>
+        <h1 id="home-title">派小站<span aria-hidden="true">.</span></h1>
+        <p class="hero-subtitle">探索技术与生活的边界</p>
+        <p class="hero-description">记录写代码时弄懂的事，也写一写技术之外的日常。</p>
+        <div class="hero-actions">
+          <a class="home-link primary-link" href="/posts">
+            浏览文章
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 12h15m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a class="home-link secondary-link" href="/about">关于我</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-caption"><span></span> PAI'S NOTEBOOK</div>
+        <svg class="art-orbit" viewBox="0 0 320 225" fill="none">
+          <circle cx="160" cy="112" r="76" stroke="currentColor" stroke-opacity=".23" />
+          <circle cx="160" cy="112" r="99" stroke="currentColor" stroke-opacity=".16" stroke-dasharray="3 5" />
+          <ellipse cx="160" cy="112" rx="133" ry="36" transform="rotate(-28 160 112)" stroke="currentColor" stroke-opacity=".5" stroke-width="1.25" />
+          <ellipse cx="160" cy="112" rx="114" ry="43" transform="rotate(33 160 112)" stroke="currentColor" stroke-opacity=".25" />
+          <circle cx="251" cy="58" r="5" fill="currentColor" />
+          <circle cx="73" cy="166" r="4" fill="#a44a2c" />
+          <path d="M160 57Q168 101 215 112Q166 122 160 168Q151 123 105 112Q151 103 160 57Z" fill="#a53115" />
+          <path d="M160 78Q166 106 194 112Q166 118 160 147Q154 118 126 112Q154 106 160 78Z" fill="#ffbc81" />
+          <circle cx="160" cy="112" r="5" fill="#fff3dd" />
+        </svg>
+        <div class="art-footer"><span>CODE / LIFE</span><span>01</span></div>
+      </div>
+    </section>
+
+    <section class="home-posts" aria-labelledby="recent-posts">
+      <div class="posts-heading">
+        <div>
+          <p class="home-kicker">最近更新</p>
+          <h2 id="recent-posts">近期文章</h2>
+        </div>
+        <a class="archive-link" href="/posts">全部文章 <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="post-grid home-post-grid" id="post-grid">
+        {firstPage.map((post) => (
+          <article class="post-card home-entry">
+            <div class="post-content home-entry-content">
+              <span class="category-tag">{post.category}</span>
+              {post.image && <div class="post-thumbnail"><img src={post.image} alt="" loading="lazy" /></div>}
+              <a class="block home-entry-link" href={postHref(post.slug)}>
+                <h3 class="post-title">{post.title}</h3>
+              </a>
+              <p class="post-description">{post.description}</p>
+              {!!post.tags?.length && <div class="post-tags-container flex flex-wrap gap-2 mb-4">
+                {post.tags.map((tag) => <a class="home-entry-tag" href={`/tags/${encodeURIComponent(tag)}`}>{tag}</a>)}
+              </div>}
+              <div class="post-footer">
+                <time datetime={post.pubDate.toISOString()}>{formatter.format(post.pubDate)}</time>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      {!firstPage.length && <p class="empty-home">暂时还没有发布的文章。</p>}
+
+      {posts.length > firstPage.length && (
+        <div class="text-center mt-7">
+          <p class="post-status" id="more-posts-status" role="status"></p>
+          <button id="load-more-btn" class="home-link secondary-link hidden" type="button" aria-controls="post-grid">
+            <span id="load-more-text">加载更多</span> <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+      )}
+    </section>
   </div>
 
-  <!-- 主页英雄区 - 杂志风格左右分栏 -->
-  <section class="min-h-[calc(100vh-80px)] py-16 px-6 lg:px-12 flex flex-col justify-center">
-    <div class="max-w-7xl mx-auto w-full flex flex-col lg:flex-row gap-8 lg:gap-10">
-      <!-- 左侧：网站概括 -->
-      <div class="flex-1 pl-12 pr-4 space-y-5">
-        <!-- 顶部标签 -->
-        <div class="animate-fade-up">
-          <div class="inline-flex items-center gap-3 px-4 py-2 bg-slate-900/5 border border-slate-200/60 rounded-full">
-            <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
-            <span class="text-xs font-semibold tracking-widest uppercase text-slate-600">Now Online</span>
-          </div>
-        </div>
-
-        <!-- 主标题区 -->
-        <div class="space-y-3 animate-fade-up delay-100">
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1]">
-            派小站
-            <span class="block text-base sm:text-lg lg:text-xl font-semibold text-slate-400 mt-2">探索技术与生活的边界</span>
-          </h1>
-          <div class="flex items-center gap-4 text-slate-400">
-            <span class="text-sm font-medium tracking-wide">Personal Blog</span>
-            <span class="w-px h-4 bg-slate-300"></span>
-            <span class="text-sm">Since 2024</span>
-          </div>
-        </div>
-
-        <!-- 描述文字 -->
-        <p class="text-base text-slate-500 leading-relaxed max-w-lg animate-fade-up delay-200">
-          这里是我记录技术探索、分享生活思考的个人空间。深入前端技术，触及生活哲学，在代码与文字间寻找平衡。
-        </p>
-
-        <!-- CTA按钮 -->
-        <div class="flex flex-wrap items-center gap-4 animate-fade-up delay-300">
-          <a
-            href="/posts"
-            class="group inline-flex items-center gap-3 px-6 py-3 bg-slate-900 text-white rounded-xl font-semibold hover:bg-slate-800 transition-all duration-300 hover:shadow-xl hover:shadow-slate-900/20 hover:-translate-y-0.5 text-sm"
-          >
-            开始阅读
-            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </a>
-          <a
-            href="/about"
-            class="inline-flex items-center gap-2 px-6 py-4 text-slate-600 font-medium hover:text-slate-900 transition-colors duration-300 text-sm"
-          >
-            了解更多
-          </a>
-        </div>
-
-        <!-- 快速统计 -->
-        <div class="flex items-center gap-8 pt-5 animate-fade-up delay-400">
-          <div class="space-y-1">
-            <div class="text-2xl font-bold text-slate-900">25+</div>
-            <div class="text-xs text-slate-400 uppercase tracking-wider">篇文章</div>
-          </div>
-          <div class="space-y-1">
-            <div class="text-2xl font-bold text-slate-900">2</div>
-            <div class="text-xs text-slate-400 uppercase tracking-wider">个分类</div>
-          </div>
-          <div class="space-y-1">
-            <div class="text-2xl font-bold text-slate-900">4.8k</div>
-            <div class="text-xs text-slate-400 uppercase tracking-wider">次访问</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 右侧：功能卡片 -->
-      <div class="lg:w-[45%] pl-4 pr-12 space-y-4 animate-fade-up delay-200">
-        <div class="text-xs font-semibold tracking-widest uppercase text-slate-400 mb-5">Core Features</div>
-
-        <!-- 功能卡片网格 -->
-        <div class="grid grid-cols-2 gap-4">
-          <!-- 卡片1 -->
-          <div class="group p-5 bg-white border border-slate-200/60 rounded-2xl hover:border-slate-300 hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-500 hover:-translate-y-1 cursor-pointer">
-            <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-              <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-              </svg>
-            </div>
-            <h3 class="text-sm font-bold text-slate-900 mb-1">技术文章</h3>
-            <p class="text-xs text-slate-500 leading-relaxed">深入前端技术栈，分享实战经验</p>
-          </div>
-
-          <!-- 卡片2 -->
-          <div class="group p-5 bg-white border border-slate-200/60 rounded-2xl hover:border-slate-300 hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-500 hover:-translate-y-1 cursor-pointer">
-            <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-              <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-              </svg>
-            </div>
-            <h3 class="text-sm font-bold text-slate-900 mb-1">生活感悟</h3>
-            <p class="text-xs text-slate-500 leading-relaxed">记录日常思考，探索生活美学</p>
-          </div>
-
-          <!-- 卡片3 -->
-          <div class="group p-5 bg-white border border-slate-200/60 rounded-2xl hover:border-slate-300 hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-500 hover:-translate-y-1 cursor-pointer">
-            <div class="w-12 h-12 bg-gradient-to-br from-violet-500 to-violet-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-              <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </div>
-            <h3 class="text-sm font-bold text-slate-900 mb-1">快速搜索</h3>
-            <p class="text-xs text-slate-500 leading-relaxed">全站内容检索，快速找到目标</p>
-          </div>
-
-          <!-- 卡片4 -->
-          <div class="group p-5 bg-white border border-slate-200/60 rounded-2xl hover:border-slate-300 hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-500 hover:-translate-y-1 cursor-pointer">
-            <div class="w-12 h-12 bg-gradient-to-br from-amber-500 to-amber-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-              <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <h3 class="text-sm font-bold text-slate-900 mb-1">时间线</h3>
-            <p class="text-xs text-slate-500 leading-relaxed">按时间浏览，追溯创作历程</p>
-          </div>
-        </div>
-
-        <!-- 底部提示 -->
-        <div class="mt-5 p-4 bg-slate-50/80 border border-slate-100 rounded-xl flex items-center gap-3">
-          <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-            <svg class="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
-          <p class="text-xs text-slate-500 leading-relaxed">
-            更多功能正在开发中，敬请期待...
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 近期文章区 - 简化设计 -->
-  <section class="py-6 px-6">
-    <div class="max-w-6xl mx-auto">
-      <!-- 标题区域 - 极简 -->
-      <div class="flex items-end justify-between mb-6">
-        <div>
-          <h2 class="text-3xl font-bold text-slate-900 mb-2">近期文章</h2>
-          <p class="text-slate-400 text-sm">Latest thoughts & explorations</p>
-        </div>
-        <a href="/posts" class="hidden sm:flex items-center gap-2 text-sm text-slate-400 hover:text-slate-600 transition-colors duration-300">
-          查看全部
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </a>
-      </div>
-
-      <!-- 文章列表容器 -->
-      <div class="post-grid" id="post-grid">
-        <!-- 初始加载状态 -->
-        <div id="loading-state" class="col-span-full flex flex-col items-center justify-center py-12 text-center">
-          <div class="flex gap-2 mb-4">
-            <span class="w-2 h-2 bg-slate-300 rounded-full animate-bounce" style="animation-delay: 0ms"></span>
-            <span class="w-2 h-2 bg-slate-300 rounded-full animate-bounce" style="animation-delay: 150ms"></span>
-            <span class="w-2 h-2 bg-slate-300 rounded-full animate-bounce" style="animation-delay: 300ms"></span>
-          </div>
-          <p class="text-slate-400 text-sm font-medium">加载文章中...</p>
-        </div>
-      </div>
-
-      <!-- 加载更多按钮 -->
-      <div class="text-center hidden mt-8" id="load-more-wrapper">
-        <button
-          id="load-more-btn"
-          class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white border border-slate-200 text-slate-600 text-sm font-medium hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-all duration-300 overflow-hidden"
-        >
-          <span class="relative z-10" id="load-more-text">加载更多</span>
-          <svg class="w-4 h-4 relative z-10 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 文章卡片模板（用于动态创建） -->
   <template id="post-card-template">
-    <article class="post-card group">
-      <div class="post-content relative z-10">
+    <article class="post-card home-entry">
+      <div class="post-content home-entry-content">
         <span class="category-tag"></span>
-        <div class="post-thumbnail mb-6"></div>
-        <a class="block group/title">
+        <div class="post-thumbnail"></div>
+        <a class="block home-entry-link">
           <h3 class="post-title"></h3>
         </a>
         <p class="post-description"></p>
-        <div class="post-tags-container flex flex-wrap gap-2 mt-4 mb-6 relative z-20"></div>
+        <div class="post-tags-container flex flex-wrap gap-2 mb-4"></div>
         <div class="post-footer">
-          <div class="flex items-center gap-3">
-            <time></time>
-          </div>
-          <span class="read-more-btn">阅读更多 →</span>
+          <time></time>
         </div>
       </div>
     </article>
   </template>
 </MainLayout>
 
+<style>
+  .home-shell { --ink:#1a2825; --muted:#4a574e; --accent:#96381f; --line:#dedbd1; color:var(--ink); width:min(100% - 2rem, 69rem); margin-inline:auto; padding-block:clamp(1.75rem, 5vw, 4.5rem) 4rem; }
+  .home-hero { display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, .75fr); align-items:stretch; gap:clamp(.75rem,3vw,2.5rem); padding:clamp(1.2rem,3.8vw,3rem); border:1px solid var(--line); border-radius:clamp(1.3rem,3vw,2rem); background:#fffcf3; box-shadow:0 12px 34px #49300f09; }
+  .hero-copy { align-self:center; }
+  .home-kicker { display:flex; align-items:center; gap:.6rem; color:var(--accent); font-size:.72rem; font-weight:700; letter-spacing:.12em; }
+  .home-kicker span, .art-caption span { width:.48rem; height:.48rem; border-radius:50%; background:currentColor; }
+  .hero-copy h1 { font-size:clamp(3.55rem,8vw,7rem); font-weight:800; line-height:1.08; letter-spacing:-.07em; margin:.7rem 0 .5rem; }
+  .hero-copy h1 span { color:var(--accent); margin-inline-start:.06em; }
+  .hero-subtitle { font-size:clamp(1.2rem, 3vw, 1.7rem); font-weight:700; line-height:1.35; }
+  .hero-description { color:var(--muted); margin-top:.85rem; font-size:clamp(.96rem,2vw,1.1rem); line-height:1.8; max-width:27rem; }
+  .hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem; margin-top:1.35rem; }
+  .home-link { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; min-height:44px; padding:.56rem 1.05rem; border-radius:.68rem; border:1px solid transparent; font-size:.92rem; line-height:1.4; font-weight:700; cursor:pointer; }
+  .home-link svg { width:1rem; height:1rem; }
+  .primary-link { background:var(--ink); color:#fffcf3; }
+  .primary-link:hover { background:#2f443d; }
+  .secondary-link { background:#fffdf8; color:var(--ink); border-color:#cfcbbf; }
+  .secondary-link:hover { background:#f5efe0; }
+  .secondary-link:disabled { cursor:wait; opacity:.65; }
+  .hero-art { display:grid; grid-template-rows:auto minmax(0,1fr) auto; min-width:0; align-items:center; border-radius:1.2rem; padding:clamp(.8rem,2vw,1.25rem); color:#793c26; background-color:#f5d6b3; background-image:linear-gradient(#793c2614 1px,transparent 1px),linear-gradient(90deg,#793c2614 1px,transparent 1px), radial-gradient(ellipse at center,#fff4db 5%,transparent 75%); background-size:18px 18px,18px 18px,100% 100%; overflow:hidden; }
+  .art-caption, .art-footer { display:flex; align-items:center; gap:.45rem; font:700 .67rem/1.2 ui-monospace,monospace; letter-spacing:.07em; }
+  .art-footer { justify-content:space-between; }
+  .art-orbit { width:100%; max-height:14rem; margin-inline:auto; display:block; }
+  .home-posts { margin-top:clamp(2rem,6vw,4rem); }
+  .posts-heading { display:flex; align-items:flex-end; flex-wrap:wrap; justify-content:space-between; gap:.5rem 1rem; margin-bottom:1.1rem; }
+  .posts-heading h2 { margin-top:.25rem; font-size:clamp(1.65rem,4vw,2.35rem); font-weight:800; line-height:1.22; letter-spacing:-.03em; }
+  .archive-link { display:inline-flex; min-height:44px; align-items:center; gap:.35rem; color:var(--accent); font-size:.9rem; font-weight:700; }
+  .archive-link:hover, .home-entry-link:hover { text-decoration:underline !important; text-underline-offset:.24em; }
+  .home-shell a:focus-visible, .home-shell button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+  .home-post-grid { gap:.9rem; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .home-entry, .home-entry:hover { padding:0; background:#fffdf8; border-color:var(--line); transform:none; box-shadow:none; overflow-wrap:anywhere; }
+  .home-entry:hover { border-color:#bcaa96; }
+  .home-entry .home-entry-content, .home-entry:hover .home-entry-content { background:none; padding:clamp(.95rem,2vw,1.35rem); }
+  .home-entry .category-tag { background:#f8eadb; color:#793c26; font-size:.68rem; letter-spacing:.07em; margin-bottom:.85rem; }
+  .home-entry .post-thumbnail { height:auto; aspect-ratio:16 / 9; margin-bottom:.8rem; }
+  .home-entry .post-thumbnail img, .home-entry:hover .post-thumbnail img { filter:none; transform:none; }
+  .home-entry .post-title, .home-entry:hover .post-title { color:var(--ink); background:none; -webkit-text-fill-color:currentColor; margin-bottom:.55rem; font-size:1.12rem; }
+  .home-entry-link { color:var(--ink); }
+  .home-entry .post-description { color:var(--muted); margin-bottom:.8rem; }
+  .home-entry .post-footer time { color:var(--muted); font-size:.72rem; }
+  .home-entry .post-footer { padding-top:.62rem; }
+  .post-status, .empty-home { color:var(--muted); font-size:.9rem; }
+  .post-status:not(:empty) { margin-bottom:.65rem; }
+  #load-more-btn.hidden { display:none; }
+  .home-entry :global(.home-entry-tag) { background:#f1eee5; color:#4a574e; border-radius:.35rem; padding:.25rem .55rem; font-size:.72rem; }
+  .home-entry :global(.home-entry-tag:hover) { background:#f3e1cb; color:var(--accent); }
+  .home-entry :global(.home-entry-tag:focus-visible), .home-entry-link:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  @media (max-width:900px) { .home-post-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:640px) {
+    .home-hero { grid-template-columns:minmax(0,1fr); gap:1.15rem; }
+    .home-shell { padding-top:1.25rem; }
+    .home-posts { margin-top:1.5rem; }
+    .hero-art .art-orbit { height:4.75rem; }
+    .hero-art .art-footer { display:none; }
+    .home-post-grid { grid-template-columns:minmax(0,1fr); }
+  }
+  @media (prefers-reduced-motion:reduce) { .home-shell :global(.animate-fade-up) { animation:none; } }
+</style>
+
 <script>
-  // ============================================================================
-  // 类型定义
-  // ============================================================================
   interface Post {
     category: string;
     image?: string;
@@ -228,198 +181,77 @@ import MainLayout from '../layouts/MainLayout.astro';
     hasNext: boolean;
   }
 
-  // ============================================================================
-  // 状态管理
-  // ============================================================================
-  const state = {
-    loadedPages: new Set<number>(),
-    currentPage: 0,
-    isLoading: false,
-  };
+  const grid = document.getElementById('post-grid');
+  const button = document.querySelector<HTMLButtonElement>('#load-more-btn');
+  const buttonText = document.getElementById('load-more-text');
+  const status = document.getElementById('more-posts-status');
+  const template = document.querySelector<HTMLTemplateElement>('#post-card-template');
+  const formatter = new Intl.DateTimeFormat('zh-CN', {
+    year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
+  });
 
-  // ============================================================================
-  // DOM 元素引用
-  // ============================================================================
-  const elements = {
-    postGrid: document.getElementById('post-grid') as HTMLElement,
-    loadMoreBtn: document.getElementById('load-more-btn') as HTMLButtonElement,
-    loadMoreText: document.getElementById('load-more-text') as HTMLElement,
-    loadMoreWrapper: document.getElementById('load-more-wrapper') as HTMLElement,
-    loadingState: document.getElementById('loading-state') as HTMLElement,
-    template: document.getElementById('post-card-template') as HTMLTemplateElement,
-  };
-
-  // ============================================================================
-  // 工具函数
-  // ============================================================================
-  const TAG_CLASS = 'text-[10px] uppercase tracking-wider px-2.5 py-1.5 bg-slate-100/80 text-slate-500 rounded-lg hover:bg-slate-900 hover:text-white transition-all duration-300 cursor-default';
-  const TAG_LINK_CLASS = 'no-underline';
-
-  // 格式化日期
-  const formatDate = (dateString: string): string => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString('zh-CN', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-    });
-  };
-
-  // ============================================================================
-  // UI 渲染函数
-  // ============================================================================
-  // 创建单个文章卡片
-  const createPostCard = (post: Post, index: number): HTMLElement | null => {
-    const clone = elements.template.content.cloneNode(true) as DocumentFragment;
-    const article = clone.querySelector('article') as HTMLElement;
-    if (!article) return null;
-
-    // 设置动画
-    article.classList.add('animate-fade-up');
-    article.style.animationDelay = `${Math.min(index * 0.1, 0.5)}s`;
-
-    // 设置分类
-    const categoryTag = article.querySelector('.category-tag') as HTMLElement;
-    categoryTag.textContent = post.category;
-
-    // 设置缩略图
+  const createCard = (template: HTMLTemplateElement, post: Post) => {
+    const clone = template.content.cloneNode(true) as DocumentFragment;
+    clone.querySelector<HTMLElement>('.category-tag')!.textContent = post.category;
+    clone.querySelector<HTMLElement>('.post-title')!.textContent = post.title;
+    clone.querySelector<HTMLAnchorElement>('.home-entry-link')!.href =
+      `/blog/${post.slug.split('/').map(encodeURIComponent).join('/')}`;
+    clone.querySelector<HTMLElement>('.post-description')!.textContent = post.description;
+    const thumbnail = clone.querySelector<HTMLElement>('.post-thumbnail')!;
     if (post.image) {
-      const thumbnailDiv = article.querySelector('.post-thumbnail') as HTMLElement;
-      thumbnailDiv.innerHTML = `<img src="${post.image}" alt="${post.title}" loading="lazy" />`;
+      const image = document.createElement('img');
+      image.src = post.image;
+      image.alt = '';
+      image.loading = 'lazy';
+      thumbnail.appendChild(image);
     } else {
-      article.querySelector('.post-thumbnail')?.remove();
+      thumbnail.remove();
     }
 
-    // 设置标题和链接
-    const titleLink = article.querySelector('.group\\/title') as HTMLAnchorElement;
-    const title = article.querySelector('.post-title') as HTMLElement;
-    titleLink.href = `/blog/${post.slug}`;
-    title.textContent = post.title;
-
-    // 设置描述
-    const description = article.querySelector('.post-description') as HTMLElement;
-    description.textContent = post.description;
-
-    // 设置标签
-    const tagsContainer = article.querySelector('.post-tags-container') as HTMLElement;
+    const tags = clone.querySelector<HTMLElement>('.post-tags-container')!;
     if (post.tags?.length) {
-      post.tags.forEach((tag) => {
-        const tagSpan = document.createElement('span');
-        tagSpan.className = TAG_CLASS;
-
-        const tagLink = document.createElement('a');
-        tagLink.href = `/tags/${tag}`;
-        tagLink.textContent = tag;
-        tagLink.className = TAG_LINK_CLASS;
-
-        tagSpan.appendChild(tagLink);
-        tagsContainer.appendChild(tagSpan);
-      });
-    } else {
-      tagsContainer.remove();
-    }
-
-    // 设置日期
-    const time = article.querySelector('time') as HTMLElement;
-    time.textContent = formatDate(post.pubDate);
-
-    return article;
-  };
-
-  // 渲染文章列表
-  const renderPosts = (posts: Post[], startIndex = 0): void => {
-    posts.forEach((post, index) => {
-      const postCard = createPostCard(post, startIndex + index);
-      postCard && elements.postGrid.appendChild(postCard);
-    });
-  };
-
-  // 显示/隐藏加载更多按钮
-  const toggleLoadMoreButton = (show: boolean): void => {
-    elements.loadMoreWrapper.classList.toggle('hidden', !show);
-  };
-
-  // 更新按钮加载状态
-  const setButtonLoading = (loading: boolean): void => {
-    elements.loadMoreBtn.disabled = loading;
-    elements.loadMoreText.textContent = loading ? '加载中...' : '加载更多';
-  };
-
-  // 显示加载失败状态
-  const showError = (): void => {
-    elements.loadingState.innerHTML = `
-      <p class="text-red-400 text-sm mb-4">加载失败</p>
-      <button onclick="location.reload()" class="text-slate-600 hover:underline text-sm">重试</button>
-    `;
-  };
-
-  // ============================================================================
-  // 数据加载
-  // ============================================================================
-  // 加载指定页的文章
-  const loadPage = async (pageNum: number): Promise<PostsResponse | null> => {
-    if (state.isLoading) return null;
-
-    state.isLoading = true;
-
-    try {
-      const response = await fetch(`/api/posts/${pageNum}.json`);
-      if (!response.ok) throw new Error('Failed to load posts');
-
-      const data: PostsResponse = await response.json();
-
-      // 移除初始加载状态
-      elements.loadingState.remove();
-
-      // 渲染文章
-      if (data.posts?.length) {
-        const startIndex = state.loadedPages.size * 10;
-        renderPosts(data.posts, startIndex);
-
-        state.loadedPages.add(pageNum);
-        state.currentPage = pageNum;
-
-        // 更新加载更多按钮状态
-        toggleLoadMoreButton(data.hasNext);
-      } else {
-        toggleLoadMoreButton(false);
+      for (const tag of post.tags) {
+        const link = document.createElement('a');
+        link.href = `/tags/${encodeURIComponent(tag)}`;
+        link.textContent = tag;
+        link.className = 'home-entry-tag';
+        tags.appendChild(link);
       }
-
-      return data;
-    } catch (error) {
-      console.error('Error loading posts:', error);
-      showError();
-      return null;
-    } finally {
-      state.isLoading = false;
+    } else {
+      tags.remove();
     }
+
+    const time = clone.querySelector<HTMLTimeElement>('time')!;
+    const date = new Date(post.pubDate);
+    time.dateTime = date.toISOString();
+    time.textContent = formatter.format(date);
+    return clone;
   };
 
-  // 加载更多文章
-  const loadMorePosts = async (): Promise<void> => {
-    const nextPage = state.currentPage + 1;
-    setButtonLoading(true);
+  if (grid && button && buttonText && status && template) {
+    let nextPage = 2;
+    button.classList.remove('hidden');
 
-    await loadPage(nextPage);
-
-    if (!elements.loadMoreWrapper.classList.contains('hidden')) {
-      setButtonLoading(false);
-    }
-  };
-
-  // ============================================================================
-  // 初始化
-  // ============================================================================
-  const init = async (): Promise<void> => {
-    const data = await loadPage(1);
-    if (!data?.hasNext) {
-      toggleLoadMoreButton(false);
-    }
-  };
-
-  // 绑定事件并启动
-  if (elements.loadMoreBtn) {
-    elements.loadMoreBtn.addEventListener('click', loadMorePosts);
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      buttonText.textContent = '加载中…';
+      status.textContent = '';
+      try {
+        const response = await fetch(`/api/posts/${nextPage}.json`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data: PostsResponse = await response.json();
+        const cards = data.posts.map(post => createCard(template, post));
+        grid.append(...cards);
+        nextPage += 1;
+        status.textContent = cards.length ? `已加载 ${cards.length} 篇文章。` : '没有更多文章了。';
+        if (!data.hasNext || !cards.length) button.classList.add('hidden');
+      } catch {
+        status.textContent = '文章加载失败，已显示的文章不受影响。';
+        buttonText.textContent = '重试';
+      } finally {
+        button.disabled = false;
+        if (buttonText.textContent !== '重试') buttonText.textContent = '加载更多';
+      }
+    });
   }
-  init();
 </script>
