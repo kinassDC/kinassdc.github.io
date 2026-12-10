@@ -59,7 +59,7 @@ const grouppedHeadings = headings.reduce((array, heading) => {
 
     <div class="relative max-w-5xl mx-auto px-8 py-14 lg:py-20">
       <div class="flex items-center gap-4 mb-8">
-        <span class="px-3 py-1 bg-slate-900 text-white text-[10px] font-bold rounded-sm tracking-widest uppercase">
+        <span class="px-3 py-1 archive-category text-[10px] font-bold rounded-sm tracking-widest uppercase">
           {entry.data.category}
         </span>
         <time class="text-slate-400 text-xs font-medium tabular-nums">
@@ -81,10 +81,10 @@ const grouppedHeadings = headings.reduce((array, heading) => {
 
       <div class="mt-12 pt-8 border-t border-slate-50 flex items-center gap-8 text-[10px] font-bold text-slate-400 tracking-[0.2em] uppercase">
         {entry.data.tags && entry.data.tags.length > 0 && (
-          <div class="flex gap-5">
+          <div class="flex flex-wrap gap-2">
             {entry.data.tags.slice(0, 3).map(tag => (
               <span class="hover:text-slate-900 transition-colors cursor-pointer transition-all duration-300">
-                <a href={`/tags/${tag}`} class="inline-flex items-center gap-1">
+                <a href={`/tags/${tag}`} class="keyword-chip inline-flex items-center gap-1">
                   #{tag}
                 </a>
               </span>
@@ -127,9 +127,9 @@ const grouppedHeadings = headings.reduce((array, heading) => {
       </ol>
     </div>
     <!-- 右侧：文章容器 -->
-    <article class="flex-1 max-w-4xl px-8 py-8 bg-white/70 backdrop-blur-xl rounded-[2.5rem] border border-white/50 shadow-xl shadow-blue-500/5">
+    <article class="flex-1 min-w-0 max-w-4xl px-4 sm:px-8 py-8 bg-white/70 backdrop-blur-xl rounded-[2.5rem] border border-white/50 shadow-xl shadow-blue-500/5">
       <!-- 文章正文 -->
-      <div class="prose prose-base prose-slate prose-sm max-w-none">
+      <div class="article-prose prose prose-base prose-slate prose-sm max-w-none">
         <Content />
       </div>
 
@@ -141,7 +141,7 @@ const grouppedHeadings = headings.reduce((array, heading) => {
             {entry.data.tags.map(tag => (
               <a
                 href={`/tags/${tag}`}
-                class="group inline-flex items-center gap-2 px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-600 hover:border-blue-500 hover:text-blue-600 hover:bg-blue-50 transition-all duration-300"
+                class="keyword-chip group inline-flex items-center gap-2 px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-600 hover:border-blue-500 hover:text-blue-600 hover:bg-blue-50 transition-all duration-300"
               >
                 <span class="font-semibold">#{tag}</span>
                 <svg class="w-4 h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -203,26 +203,24 @@ const grouppedHeadings = headings.reduce((array, heading) => {
             <span class="font-semibold">返回首页</span>
           </a>
 
-          <div class="flex items-center gap-3">
-            <span class="text-sm text-slate-500">分享到：</span>
-            <button class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-blue-500 hover:text-white transition-all duration-300">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
-              </svg>
-            </button>
-            <button class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-green-500 hover:text-white transition-all duration-300">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-              </svg>
-            </button>
+          <div class="flex flex-wrap items-center justify-end gap-2">
+            <button type="button" data-copy-article class="rounded-lg bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-blue-50">复制链接</button>
+            <button type="button" data-share-article hidden class="rounded-lg bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-blue-50">分享</button>
           </div>
         </div>
+        <p data-share-status role="status" class="mt-2 text-right text-sm text-slate-600"></p>
+        <label data-copy-fallback hidden class="mt-2 block text-sm text-slate-700">
+          请手动复制文章链接
+          <input type="url" readonly class="mt-1 w-full rounded border border-slate-300 px-2 py-1" />
+        </label>
       </div>
     </article>
   </div>
 </MainLayout>
 
 <style>
+  .article-prose { overflow-wrap: anywhere; }
+  .article-prose :global(table) { display: block; max-width: 100%; overflow-x: auto; }
   /* 目录样式 */
   #toc-sidebar {
     max-height: calc(100vh - 8rem);
@@ -358,6 +356,41 @@ const grouppedHeadings = headings.reduce((array, heading) => {
 </style>
 
 <script>
+  const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-article]');
+  const shareButton = document.querySelector<HTMLButtonElement>('[data-share-article]');
+  const shareStatus = document.querySelector<HTMLElement>('[data-share-status]');
+  const copyFallback = document.querySelector<HTMLElement>('[data-copy-fallback]');
+  const articleUrl = () => new URL(location.pathname, location.origin).href;
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(articleUrl());
+      if (shareStatus) shareStatus.textContent = '已复制文章链接';
+      if (copyFallback) copyFallback.hidden = true;
+    } catch {
+      if (shareStatus) shareStatus.textContent = '无法自动复制';
+      if (copyFallback) {
+        copyFallback.hidden = false;
+        const input = copyFallback.querySelector('input');
+        if (input) {
+          input.value = articleUrl();
+          input.focus();
+          input.select();
+        }
+      }
+    }
+  };
+  copyButton?.addEventListener('click', copyLink);
+  if (shareButton && typeof navigator.share === 'function') {
+    shareButton.hidden = false;
+    shareButton.addEventListener('click', async () => {
+      try {
+        await navigator.share({ title: document.title, url: articleUrl() });
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === 'AbortError')) await copyLink();
+      }
+    });
+  }
+
   // 目录树状折叠功能
   (function() {
     const tocSidebar = document.getElementById('toc-sidebar');
