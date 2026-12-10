@@ -1,4 +1,5 @@
 ---
+import { tagTone } from '../../lib/tagTone';
 import type { MarkdownHeading } from 'astro';
 import MainLayout from '../../layouts/MainLayout.astro';
 import '../../styles/global.css';
@@ -84,7 +85,7 @@ const grouppedHeadings = headings.reduce((array, heading) => {
           <div class="flex flex-wrap gap-2">
             {entry.data.tags.slice(0, 3).map(tag => (
               <span class="hover:text-slate-900 transition-colors cursor-pointer transition-all duration-300">
-                <a href={`/tags/${tag}`} class="keyword-chip inline-flex items-center gap-1">
+                <a href={`/tags/${tag}`} data-tag-tone={tagTone(tag)} class="keyword-chip inline-flex items-center gap-1">
                   #{tag}
                 </a>
               </span>
@@ -141,7 +142,7 @@ const grouppedHeadings = headings.reduce((array, heading) => {
             {entry.data.tags.map(tag => (
               <a
                 href={`/tags/${tag}`}
-                class="keyword-chip group inline-flex items-center gap-2 px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-600 hover:border-blue-500 hover:text-blue-600 hover:bg-blue-50 transition-all duration-300"
+                data-tag-tone={tagTone(tag)} class="keyword-chip group inline-flex items-center gap-2 px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-600 hover:border-blue-500 hover:text-blue-600 hover:bg-blue-50 transition-all duration-300"
               >
                 <span class="font-semibold">#{tag}</span>
                 <svg class="w-4 h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">

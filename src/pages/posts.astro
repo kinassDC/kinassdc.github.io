@@ -1,4 +1,5 @@
 ---
+import { tagTone } from '../lib/tagTone';
 import '../styles/global.css';
 import { getLeanPosts } from '../lib/blog';
 import MainLayout from '../layouts/MainLayout.astro';
@@ -102,7 +103,7 @@ const allTags = [...new Set(allPosts.flatMap(post => post.tags || []))].sort();
                 {post.tags.length > 0 && (
                   <ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600" aria-label="文章标签">
                     {post.tags.map(tag => (
-                      <li><a class="keyword-chip" href={`/tags/${tag}/`}>#{tag}</a></li>
+                      <li><a data-tag-tone={tagTone(tag)} class="keyword-chip" href={`/tags/${tag}/`}>#{tag}</a></li>
                     ))}
                   </ul>
                 )}
@@ -123,7 +124,7 @@ const allTags = [...new Set(allPosts.flatMap(post => post.tags || []))].sort();
           {allTags.map(tag => (
             <a
               href={`/tags/${tag}`}
-              class="keyword-chip inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-600 rounded-lg text-sm font-medium hover:border-blue-500 hover:text-blue-600 hover:bg-blue-50 transition-all"
+              data-tag-tone={tagTone(tag)} class="keyword-chip inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-600 rounded-lg text-sm font-medium hover:border-blue-500 hover:text-blue-600 hover:bg-blue-50 transition-all"
             >
               <span>#{tag}</span>
             </a>
