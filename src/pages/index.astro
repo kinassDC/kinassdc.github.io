@@ -32,16 +32,41 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
         </div>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-caption"><span></span> PAI'S NOTEBOOK</div>
-        <svg class="art-orbit" viewBox="0 0 360 190" fill="none">
-          <rect x="116" y="35" width="104" height="126" rx="14" fill="#c4e5f7" transform="rotate(-15 116 35)"/>
-          <rect x="157" y="32" width="115" height="126" rx="14" fill="#9fd4f3" transform="rotate(11 157 32)"/>
-          <path d="M145 21h64l27 26v105c0 7-5 12-12 12h-79c-7 0-12-5-12-12V33c0-7 5-12 12-12Z" fill="#fff" stroke="#bddced"/>
-          <path d="M209 21v20c0 3 3 6 6 6h21Z" fill="#c9e9fa"/>
-          <path d="M179 49c4 20 13 29 33 33-20 4-29 13-33 33-4-20-13-29-33-33 20-4 29-13 33-33Z" fill="#2d7eaf"/>
-          <path d="M155 133h56m-56 10h39" stroke="#bfdae9" stroke-width="3" stroke-linecap="round"/>
+      <div class="hero-art" data-notebook-art>
+        <div class="art-caption" aria-hidden="true"><span></span> PAI'S NOTEBOOK</div>
+        <svg class="art-orbit" viewBox="0 0 360 190" fill="none" aria-hidden="true">
+          <ellipse class="art-shadow" cx="180" cy="166" rx="79" ry="9" fill="#94c8e7" opacity=".36"/>
+          <g class="art-notebook">
+          <rect x="110" y="38" width="123" height="119" rx="13" fill="#c4e5f7" transform="rotate(-12 110 38)"/>
+          <rect x="149" y="25" width="121" height="126" rx="13" fill="#addcf6" transform="rotate(10 149 25)"/>
+          <path d="M136 26h67l30 29v96a12 12 0 0 1-12 12h-85a12 12 0 0 1-12-12V38a12 12 0 0 1 12-12Z" fill="#fff" stroke="#a8cfe7" stroke-width="1.5"/>
+          <path d="M203 26v29h30Z" fill="#eaf7ff"/>
+          <g class="art-note-lines">
+            <path d="M153 94h54m-54 12h41" stroke="#69acd4" stroke-width="4" stroke-linecap="round"/>
+            <path d="M153 120h31" stroke="#c0deef" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g class="art-page-flap">
+            <path d="M203 26 233 55v96a12 12 0 0 1-12 12h-85a12 12 0 0 1-12-12V38a12 12 0 0 1 12-12Z" fill="#fff" stroke="#a8cfe7" stroke-width="1.5"/>
+            <path d="M203 26v22a7 7 0 0 0 7 7h23Z" fill="#c9e9fa"/>
+            <path d="M149 133h61m-61 11h42" stroke="#bfdae9" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          </g>
+          <g class="art-bookmark">
+            <path d="M196 81h27a4 4 0 0 1 4 4v35l-15-6-16 6Z" fill="#efdff6" stroke="#c7a8d6" stroke-width="1.5"/>
+            <path d="m211 87 2.5 5 5.5.8-4 3.8.8 5.4-4.8-2.6-4.8 2.6.9-5.4-4-3.8 5.4-.8Z" fill="#86629c"/>
+          </g>
+          <g class="art-tap" stroke="#4a91be" stroke-width="2" stroke-linecap="round">
+            <path d="m245 82 5-6m0 11 8-2m-8 8 6 5"/>
+          </g>
+          <g class="art-star">
+            <svg x="164" y="62" width="67" height="65" viewBox="0 0 132 128"><g transform="rotate(-10 66 63)"><path d="M56 20 Q66 2 76 20 L83 33 Q86 38 92 39 L108 42 Q124 45 113 58 L102 70 Q97 76 99 82 L102 97 Q106 113 92 108 L75 101 Q68 97 61 101 L46 108 Q30 114 33 99 L36 82 Q38 76 33 71 L21 59 Q9 46 25 42 L41 39 Q47 38 50 32 Z" fill="#a0d7f8" stroke="#2b6387" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 29l4-7" stroke="#e9f7ff" stroke-width="5" stroke-linecap="round"/><path d="M49 62v3m25-3v3" stroke="#173e5d" stroke-width="5.6" stroke-linecap="round"/><path d="M57 72q5 5 10-1" fill="none" stroke="#173e5d" stroke-width="2.1" stroke-linecap="round"/></g>
+<path d="M76 86q7-6 11 0" fill="none" stroke="#2b6387" stroke-width="3" stroke-linecap="round"/></svg>
+          </g>
+          <g class="art-cube"><svg x="164" y="62" width="67" height="65" viewBox="0 0 132 128"><g transform="rotate(12 96 89)"><path d="M81 77l17-7 16 9-16 8z" fill="#e9f7ff" stroke="#2b6387" stroke-width="2.6" stroke-linejoin="round"/><path d="M81 77l17 10v19l-17-9z" fill="#a8d9f7" stroke="#2b6387" stroke-width="2.6" stroke-linejoin="round"/><path d="M98 87l16-8v18l-16 9z" fill="#62b2e0" stroke="#2b6387" stroke-width="2.6" stroke-linejoin="round"/></g></svg></g>
         </svg>
+        <button type="button" class="art-trigger" aria-label="让小星星翻开笔记" hidden>
+          <span class="art-trigger-hint" aria-hidden="true">点点小星星</span>
+        </button>
       </div>
     </section>
 
@@ -122,9 +147,9 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
   .secondary-link { background:#fff; color:var(--ink); border-color:#d3e1eb; }
   .secondary-link:hover { background:#eef8ff; }
   .secondary-link:disabled { cursor:wait; opacity:.65; }
-  .hero-art { display:grid; grid-template-rows:auto minmax(0,1fr); min-width:0; align-items:center; border-radius:1.2rem; padding:clamp(.8rem,2vw,1.25rem); color:#225374; background-color:var(--sky-panel); overflow:hidden; }
+  .hero-art { position:relative; display:grid; grid-template-rows:auto minmax(0,1fr); min-width:0; align-items:center; border-radius:1.2rem; padding:clamp(.8rem,2vw,1.25rem); color:#225374; background-color:var(--sky-panel); overflow:hidden; }
   .art-caption, .art-footer { display:flex; align-items:center; gap:.45rem; font:700 .67rem/1.2 ui-monospace,monospace; letter-spacing:.07em; }
-  .art-footer { justify-content:space-between; }
+
   .art-orbit { width:100%; max-height:14rem; margin-inline:auto; display:block; }
   .home-posts { margin-top:clamp(2rem,6vw,4rem); }
   .posts-heading { display:flex; align-items:flex-end; flex-wrap:wrap; justify-content:space-between; gap:.5rem 1rem; margin-bottom:1.1rem; }
@@ -157,14 +182,119 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
     .home-shell { padding-top:1.25rem; }
     .home-posts { margin-top:1.5rem; }
     .hero-art .art-orbit { height:5.4rem; }
-    .hero-art .art-footer { display:none; }
+
     .home-post-grid { grid-template-columns:minmax(0,1fr); }
   }
   @media (prefers-reduced-motion:reduce) { .home-shell :global(.animate-fade-up) { animation:none; } }
+
+  .art-trigger { position:absolute; inset:0; width:100%; border:0; border-radius:inherit; background:transparent; cursor:pointer; touch-action:manipulation; }
+  .hero-art .art-trigger:focus-visible { outline-offset:-4px; }
+  .art-trigger-hint { position:absolute; right:.75rem; bottom:.55rem; font-size:.72rem; color:#225374; }
+  .hero-art { --story-time:3.25s; }
+  .art-star, .art-cube, .art-notebook, .art-shadow, .art-bookmark, .art-tap { transform-box:fill-box; transform-origin:center; }
+  .art-note-lines, .art-tap, .art-bookmark { opacity:0; }
+  .art-page-flap { transform-box:fill-box; transform-origin:left center; }
+  .hero-art[data-playing] :is(.art-star,.art-cube,.art-notebook,.art-shadow,.art-bookmark,.art-tap,.art-page-flap,.art-note-lines) {
+    animation-duration:var(--story-time); animation-fill-mode:both; animation-timing-function:cubic-bezier(.42,0,.36,1);
+  }
+  .hero-art[data-playing] .art-star { animation-name:notebook-star; }
+  .hero-art[data-playing] .art-cube { animation-name:notebook-cube; }
+  .hero-art[data-playing] .art-notebook { animation-name:notebook-book; }
+  .hero-art[data-playing] .art-shadow { animation-name:notebook-shadow; }
+  .hero-art[data-playing] .art-bookmark { animation-name:notebook-bookmark; }
+  .hero-art[data-playing] .art-tap { animation-name:notebook-tap; }
+  .hero-art[data-playing] .art-page-flap { animation-name:notebook-page; }
+  .hero-art[data-playing] .art-note-lines { animation-name:notebook-notes; }
+  .hero-art[data-playing] .art-trigger-hint { visibility:hidden; }
+  @keyframes notebook-star {
+    0%,100% { transform:translate(0,0) rotate(0) scale(1); }
+    8% { transform:translate(-4px,5px) rotate(-8deg) scale(1.07,.91); animation-timing-function:cubic-bezier(.2,.75,.4,1); }
+    19% { transform:translate(26px,-22px) rotate(14deg) scale(.98,1.04); }
+    31% { transform:translate(47px,12px) rotate(15deg) scale(1.05,.95); }
+    43% { transform:translate(51px,9px) rotate(-10deg) scale(1); }
+    59% { transform:translate(47px,13px) rotate(-12deg) scale(1); }
+    70% { transform:translate(46px,9px) rotate(2deg) scale(1); }
+    82% { transform:translate(22px,-25px) rotate(-12deg) scale(1.02); animation-timing-function:cubic-bezier(.5,0,.8,.45); }
+    93% { transform:translate(1px,4px) rotate(3deg) scale(1.06,.94); }
+  }
+  @keyframes notebook-cube {
+    0% { transform:translate(0,0) rotate(0) scale(1); }
+    8% { transform:translate(-4px,5px) rotate(-4deg); animation-timing-function:cubic-bezier(.2,.7,.4,1); }
+    18% { transform:translate(36px,-31px) rotate(115deg); animation-timing-function:cubic-bezier(.5,0,.8,.6); }
+    28% { transform:translate(4px,-10px) rotate(210deg); }
+    34% { transform:translate(29px,-20px) rotate(278deg); }
+    41% { transform:translate(58px,26px) rotate(360deg); }
+    49%,66% { transform:translate(59px,27px) rotate(360deg); }
+    76% { transform:translate(44px,11px) rotate(378deg); }
+    82% { transform:translate(23px,-26px) rotate(353deg); animation-timing-function:cubic-bezier(.5,0,.8,.45); }
+    93% { transform:translate(1px,4px) rotate(363deg); }
+    100% { transform:translate(0,0) rotate(360deg); }
+  }
+  @keyframes notebook-book {
+    0%,26%,100% { transform:translateY(0) rotate(0); }
+    30% { transform:translateY(3px) rotate(-3deg); }
+    38% { transform:translateY(-3px) rotate(1deg); }
+    47%,76% { transform:translateY(0) rotate(0); }
+    84% { transform:translateY(2px) rotate(-1deg); }
+    92% { transform:translateY(0) rotate(0); }
+  }
+  @keyframes notebook-shadow {
+    0%,100% { transform:scale(1); opacity:.36; }
+    39%,70% { transform:scaleX(1.09) scaleY(.85); opacity:.27; }
+  }
+  @keyframes notebook-page {
+    0%,27%,84%,100% { transform:skewY(0) scaleX(1); }
+    43% { transform:skewY(-13deg) scaleX(.23); }
+    50%,70% { transform:skewY(-8deg) scaleX(.30); }
+    87% { transform:skewY(2deg) scaleX(.99); }
+  }
+  @keyframes notebook-notes {
+    0%,31%,85%,100% { opacity:0; }
+    46%,72% { opacity:1; }
+  }
+  @keyframes notebook-bookmark {
+    0%,39%,85%,100% { transform:translate(-8px,13px) rotate(-5deg) scale(.75); opacity:0; }
+    55% { transform:translate(10px,-57px) rotate(13deg) scale(.93); opacity:1; }
+    64%,71% { transform:translate(12px,-42px) rotate(8deg) scale(.92); opacity:1; }
+  }
+  @keyframes notebook-tap {
+    0%,26%,42%,100% { opacity:0; transform:scale(.55); }
+    31% { opacity:.85; transform:scale(1); }
+    38% { opacity:.25; transform:scale(1.15); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .art-trigger, .art-trigger-hint { display:none; }
+    .hero-art[data-playing] * { animation:none; }
+  }
 </style>
 
 <script>
   import { tagTone } from '../lib/tagTone';
+
+  const notebookArt = document.querySelector<HTMLElement>('[data-notebook-art]');
+  const notebookButton = notebookArt?.querySelector<HTMLButtonElement>('.art-trigger');
+  const reduceNotebookMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (notebookArt && notebookButton) {
+    const syncNotebookMotion = () => {
+      notebookButton.hidden = reduceNotebookMotion.matches;
+      if (reduceNotebookMotion.matches) notebookArt.removeAttribute('data-playing');
+    };
+    const resetNotebook = (event: AnimationEvent) => {
+      if (event.target instanceof Element && event.target.matches('.art-star')) {
+        notebookArt.removeAttribute('data-playing');
+      }
+    };
+    syncNotebookMotion();
+    reduceNotebookMotion.addEventListener('change', syncNotebookMotion);
+    notebookButton.addEventListener('click', () => {
+      if (!reduceNotebookMotion.matches && !notebookArt.hasAttribute('data-playing')) {
+        notebookArt.setAttribute('data-playing', '');
+      }
+    });
+    notebookArt.addEventListener('animationend', resetNotebook);
+    notebookArt.addEventListener('animationcancel', resetNotebook);
+  }
+
   import { topicLabel } from "../lib/topicLabel";
   interface Post {
     category: string;
