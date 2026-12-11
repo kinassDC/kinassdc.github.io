@@ -64,9 +64,7 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
           </g>
           <g class="art-cube"><svg x="164" y="62" width="67" height="65" viewBox="0 0 132 128"><g transform="rotate(12 96 89)"><path d="M81 77l17-7 16 9-16 8z" fill="#e9f7ff" stroke="#2b6387" stroke-width="2.6" stroke-linejoin="round"/><path d="M81 77l17 10v19l-17-9z" fill="#a8d9f7" stroke="#2b6387" stroke-width="2.6" stroke-linejoin="round"/><path d="M98 87l16-8v18l-16 9z" fill="#62b2e0" stroke="#2b6387" stroke-width="2.6" stroke-linejoin="round"/></g></svg></g>
         </svg>
-        <button type="button" class="art-trigger" aria-label="让小星星翻开笔记" hidden>
-          <span class="art-trigger-hint" aria-hidden="true">点点小星星</span>
-        </button>
+        <button type="button" class="art-trigger" aria-label="暂停首页动画" hidden>暂停</button>
       </div>
     </section>
 
@@ -187,9 +185,9 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
   }
   @media (prefers-reduced-motion:reduce) { .home-shell :global(.animate-fade-up) { animation:none; } }
 
-  .art-trigger { position:absolute; inset:0; width:100%; border:0; border-radius:inherit; background:transparent; cursor:pointer; touch-action:manipulation; }
-  .hero-art .art-trigger:focus-visible { outline-offset:-4px; }
-  .art-trigger-hint { position:absolute; right:.75rem; bottom:.55rem; font-size:.72rem; color:#225374; }
+  .art-trigger { position:absolute; right:.55rem; bottom:.45rem; min-width:3.1rem; min-height:2rem; padding:.2rem .45rem; border:1px solid transparent; border-radius:.55rem; background:transparent; color:#225374; font-size:.72rem; font-weight:650; cursor:pointer; }
+  .art-trigger:not([hidden]):hover { background:#eef8ff; border-color:#b7d9ee; }
+  .hero-art .art-trigger:focus-visible { outline-offset:1px; background:#eef8ff; }
   .hero-art { --story-time:3.25s; }
   .art-star, .art-cube, .art-notebook, .art-shadow, .art-bookmark, .art-tap { transform-box:fill-box; transform-origin:center; }
   .art-note-lines, .art-tap, .art-bookmark { opacity:0; }
@@ -205,7 +203,6 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
   .hero-art[data-playing] .art-tap { animation-name:notebook-tap; }
   .hero-art[data-playing] .art-page-flap { animation-name:notebook-page; }
   .hero-art[data-playing] .art-note-lines { animation-name:notebook-notes; }
-  .hero-art[data-playing] .art-trigger-hint { visibility:hidden; }
   @keyframes notebook-star {
     0%,100% { transform:translate(0,0) rotate(0) scale(1); }
     8% { transform:translate(-4px,5px) rotate(-8deg) scale(1.07,.91); animation-timing-function:cubic-bezier(.2,.75,.4,1); }
@@ -263,7 +260,7 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
     38% { opacity:.25; transform:scale(1.15); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .art-trigger, .art-trigger-hint { display:none; }
+    .art-trigger { display:none; }
     .hero-art[data-playing] * { animation:none; }
   }
 </style>
@@ -273,26 +270,48 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
 
   const notebookArt = document.querySelector<HTMLElement>('[data-notebook-art]');
   const notebookButton = notebookArt?.querySelector<HTMLButtonElement>('.art-trigger');
-  const reduceNotebookMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (notebookArt && notebookButton) {
-    const syncNotebookMotion = () => {
-      notebookButton.hidden = reduceNotebookMotion.matches;
-      if (reduceNotebookMotion.matches) notebookArt.removeAttribute('data-playing');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = !('IntersectionObserver' in window);
+    let paused = false;
+    let timer: number | undefined;
+    const canPlay = () => visible && !paused && !reduceMotion.matches && !document.hidden;
+    const schedule = (delay: number) => {
+      window.clearTimeout(timer);
+      if (!canPlay()) {
+        notebookArt.removeAttribute('data-playing');
+      } else if (!notebookArt.hasAttribute('data-playing')) {
+        timer = window.setTimeout(() => {
+          if (canPlay()) notebookArt.setAttribute('data-playing', '');
+        }, delay);
+      }
     };
-    const resetNotebook = (event: AnimationEvent) => {
+    const sync = () => {
+      notebookButton.hidden = reduceMotion.matches;
+      notebookButton.textContent = paused ? '继续' : '暂停';
+      notebookButton.setAttribute('aria-label', paused ? '继续首页动画' : '暂停首页动画');
+      schedule(600);
+    };
+    notebookButton.addEventListener('click', () => {
+      paused = !paused;
+      sync();
+    });
+    notebookArt.addEventListener('animationend', (event) => {
       if (event.target instanceof Element && event.target.matches('.art-star')) {
         notebookArt.removeAttribute('data-playing');
-      }
-    };
-    syncNotebookMotion();
-    reduceNotebookMotion.addEventListener('change', syncNotebookMotion);
-    notebookButton.addEventListener('click', () => {
-      if (!reduceNotebookMotion.matches && !notebookArt.hasAttribute('data-playing')) {
-        notebookArt.setAttribute('data-playing', '');
+        schedule(8500);
       }
     });
-    notebookArt.addEventListener('animationend', resetNotebook);
-    notebookArt.addEventListener('animationcancel', resetNotebook);
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting && entry.intersectionRatio >= .25;
+        schedule(600);
+      }, { threshold: .25 });
+      observer.observe(notebookArt);
+    }
+    reduceMotion.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    sync();
   }
 
   import { topicLabel } from "../lib/topicLabel";
