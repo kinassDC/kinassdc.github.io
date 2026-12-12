@@ -4,7 +4,10 @@ pubDate: 2026-02-19
 description: "第一款CNN模型架构"
 category: "技术"
 tags: ["CNN", "神经网络"]
+image: "https://img.paistar.site/blog/d61a7750-1662-4c10-9e55-272f322cb098.webp"
 ---
+
+![LeNet-5 识别手写数字的示意插画](https://img.paistar.site/blog/d61a7750-1662-4c10-9e55-272f322cb098.webp)
 
 ## 引言
 

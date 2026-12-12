@@ -4,7 +4,10 @@ pubDate: 2025-03-05
 description: "React Hooks 改变了我们编写组件的方式。本文深入讲解常用 Hooks 的使用场景和最佳实践。"
 category: "技术"
 tags: ["React", "前端", "JavaScript", "Hooks"]
+image: "https://img.paistar.site/blog/78ee5938-3168-4820-8ab3-bd650c607206.webp"
 ---
+
+![React Hooks 连接组件状态的插画](https://img.paistar.site/blog/78ee5938-3168-4820-8ab3-bd650c607206.webp)
 
 ## 为什么需要 Hooks？
 

@@ -4,7 +4,10 @@ pubDate: 2025-03-08
 description: "掌握 Git 工作流是团队协作的基础。本文介绍常用的 Git 工作模式和最佳实践。"
 category: "技术"
 tags: ["Git", "版本控制", "团队协作", "开发工具"]
+image: "https://img.paistar.site/blog/59a1adee-064c-4f0e-8571-9fedc2ecab09.webp"
 ---
+
+![Git 分支与合并的纸艺插画](https://img.paistar.site/blog/59a1adee-064c-4f0e-8571-9fedc2ecab09.webp)
 
 ## 前言
 

@@ -5,7 +5,10 @@ description: "一份详尽的Claude Code使用教程，涵盖所有基本指令�
 category: "技术"
 tags: ["Claude Code", "AI工具", "编程", "开发工具", "教程"]
 isDraft: false
+image: "https://img.paistar.site/blog/3b7a0ce5-d1b8-4424-81e4-601dcd3665d2.webp"
 ---
+
+![Claude Code 在终端中协助编程的插画](https://img.paistar.site/blog/3b7a0ce5-d1b8-4424-81e4-601dcd3665d2.webp)
 
 Claude Code 是由 Anthropic 开发的官方命令行界面（CLI）工具，它将 Claude 强大的AI能力直接带入到你的开发工作流中。本文将详细介绍 Claude Code 的所有功能和使用方法。
 

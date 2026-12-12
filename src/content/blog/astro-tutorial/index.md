@@ -4,7 +4,10 @@ pubDate: 2025-03-15
 description: "Astro 是一个新兴的静态网站生成器，以其出色的性能和开发体验而备受关注。本文将带你从零开始学习 Astro。"
 category: "技术"
 tags: ["Astro", "前端", "静态网站", "Web开发"]
+image: "https://img.paistar.site/blog/16b87a08-1b35-4225-ae29-77315a30121a.webp"
 ---
+
+![Astro 岛屿架构的纸艺插画](https://img.paistar.site/blog/16b87a08-1b35-4225-ae29-77315a30121a.webp)
 
 ## 为什么选择 Astro？
 

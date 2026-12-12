@@ -4,7 +4,10 @@ pubDate: 2025-02-28
 description: "Docker 已经成为现代应用部署的标准。本文从零开始，带你了解 Docker 的核心概念和实际应用。"
 category: "技术"
 tags: ["Docker", "容器化", "DevOps", "部署"]
+image: "https://img.paistar.site/blog/fc32f57e-cce5-4f39-b75e-9c71a174fdf2.webp"
 ---
+
+![装载容器的蓝色货轮插画](https://img.paistar.site/blog/fc32f57e-cce5-4f39-b75e-9c71a174fdf2.webp)
 
 ## 什么是 Docker？
 

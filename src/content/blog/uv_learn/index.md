@@ -4,8 +4,10 @@ pubDate: 2026-02-19
 description: "uv的基本用法，作为现在流行的python环境管理工具使用uv进行环境十分方便"
 category: "技术"
 tags: ["python", "环境管理"]
+image: "https://img.paistar.site/blog/f76f0579-656c-449b-a966-3e75f3d0149a.webp"
 ---
 
+![uv 管理 Python 项目和依赖的插画](https://img.paistar.site/blog/f76f0579-656c-449b-a966-3e75f3d0149a.webp)
 
 ## 1. 安装 uv
 

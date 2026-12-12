@@ -4,7 +4,10 @@ pubDate: 2025-03-10
 description: "TypeScript 为 JavaScript 添加了类型系统，但仅仅使用 TypeScript 并不足以写出好代码。本文分享一些最佳实践。"
 category: "技术"
 tags: ["TypeScript", "JavaScript", "前端", "代码质量"]
+image: "https://img.paistar.site/blog/969e19d5-a24a-4c4e-8cc4-c15a31aa5c91.webp"
 ---
+
+![TypeScript 类型检查的纸艺插画](https://img.paistar.site/blog/969e19d5-a24a-4c4e-8cc4-c15a31aa5c91.webp)
 
 ## 前言
 
