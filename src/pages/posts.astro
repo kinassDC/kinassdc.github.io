@@ -70,10 +70,14 @@ const allTags = [...new Set(allPosts.flatMap(post => post.tags || []))].sort();
         <input id="archive-search" name="q" type="search" placeholder="搜索标题、简介或标签" class="archive-search-field min-w-0 flex-1 rounded-xl border px-3 py-2.5" />
         <button class="rounded-xl archive-search-action px-4 py-2.5 font-semibold shrink-0">搜索</button>
       </form>
-      <p id="archive-search-status" role="status" class="text-sm text-slate-600"></p>
+      <div id="archive-active-filters" class="archive-active" hidden>
+        <p id="archive-search-status" role="status"></p>
+        <a id="archive-reset" href="/posts/">清除筛选</a>
+      </div>
     </div>
-    <div id="archive-empty" hidden class="site-surface p-6">
-      没有找到相关文章。<a href="/posts/" class="font-semibold text-blue-700 underline">查看全部文章</a>
+    <div id="archive-empty" hidden class="site-surface archive-empty">
+      <h2>没有找到匹配的文章</h2>
+      <p>试试更短的关键词，或者切换分类。</p>
     </div>
 
     <div id="posts-container">
@@ -173,7 +177,9 @@ const allTags = [...new Set(allPosts.flatMap(post => post.tags || []))].sort();
       });
       const status = document.querySelector('#archive-search-status');
       const filters = [category, query && `「${query}」`].filter(Boolean).join(' · ');
-      if (status) status.textContent = `${filters}：${count} 篇`;
+      if (status) status.textContent = `${filters} · 找到 ${count} 篇`;
+      const active = document.querySelector<HTMLElement>('#archive-active-filters');
+      if (active) active.hidden = false;
       const empty = document.querySelector<HTMLElement>('#archive-empty');
       if (empty) empty.hidden = count > 0;
     }
@@ -187,6 +193,13 @@ const allTags = [...new Set(allPosts.flatMap(post => post.tags || []))].sort();
   .archive-title-row h1 { color: var(--site-ink); font-size: clamp(2rem, 5.6vw, 2.85rem); font-weight: 800; line-height: 1.14; letter-spacing: -.04em; }
   .archive-title-row > p { color: var(--site-muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
   :global(.pai-site) .archive-panel { margin-top: clamp(.85rem, 2vw, 1.2rem); }
+
+  .archive-active:not([hidden]) { display:flex; align-items:center; justify-content:space-between; gap:.25rem .7rem; flex-wrap:wrap; padding:.15rem .65rem; border-radius:.65rem; background:var(--sky-wash); }
+  .archive-active p { color:var(--site-muted); font-size:.85rem; overflow-wrap:anywhere; min-width:0; }
+  .archive-active a { display:inline-flex; align-items:center; min-height:44px; color:var(--site-accent); font-size:.84rem; font-weight:700; text-decoration:underline; text-underline-offset:.18em; }
+  .archive-empty { padding:clamp(1rem, 4vw, 1.75rem); }
+  .archive-empty h2 { color:var(--site-ink); font-size:1.08rem; font-weight:750; }
+  .archive-empty p { color:var(--site-muted); margin-top:.35rem; font-size:.88rem; }
 
   [data-archive-category][aria-current="true"] {
     background: var(--action-bg);

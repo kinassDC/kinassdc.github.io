@@ -18,72 +18,68 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content, headings } = await entry.render();
 
-// 获取所有文章用于相关推荐（简单实现：同分类文章）
+const normalizeTag = (tag: string) => tag.normalize('NFKC').trim().toLowerCase();
+const articleTags = new Set<string>((entry.data.tags ?? []).map(normalizeTag));
 const allPosts = await getCollection('blog', ({ data }) => !data.isDraft);
 const relatedPosts = allPosts
-  .filter(post => post.slug !== entry.slug && post.data.category === entry.data.category)
-  .slice(0, 3);
+  .filter(post => post.slug !== entry.slug)
+  .map(post => ({
+    post,
+    shared: [...new Set(post.data.tags.map(normalizeTag))].filter(tag => articleTags.has(tag)).length,
+    sameCategory: Number(post.data.category === entry.data.category),
+  }))
+  .filter(({ shared, sameCategory }) => shared > 0 || sameCategory)
+  .sort((a, b) => b.shared - a.shared || b.sameCategory - a.sameCategory ||
+    b.post.data.pubDate.getTime() - a.post.data.pubDate.getTime() ||
+    a.post.slug.localeCompare(b.post.slug))
+  .slice(0, 3)
+  .map(({ post }) => post);
 
-// 获取文章的目录数据
-type HeadingWithSubheadings = MarkdownHeading & {
-  subheadings?: HeadingWithSubheadings[];
-};
-
-// 动态识别最高层级的标题
+type TocHeading = MarkdownHeading & { subheadings: TocHeading[] };
 const minDepth = headings.length > 0 ? Math.min(...headings.map(h => h.depth)) : 2;
-
-const grouppedHeadings = headings.reduce((array, heading) => {
-  const relativeDepth = heading.depth - minDepth;
-
-  if (relativeDepth === 0) {
-    // 顶层标题
-    array.push({ ...heading, subheadings: [] });
-  } else if (relativeDepth === 1) {
-    // 第二级标题
-    array.at(-1)?.subheadings?.push({ ...heading, subheadings: [] });
-  } else if (relativeDepth === 2) {
-    // 第三级标题
-    array.at(-1)?.subheadings?.at(-1)?.subheadings?.push({ ...heading, subheadings: [] })
-  } else if (relativeDepth === 3) {
-    // 第四级标题
-    array.at(-1)?.subheadings?.at(-1)?.subheadings?.at(-1)?.subheadings?.push({ ...heading, subheadings: [] });
-  }
-  return array;
-}, [] as HeadingWithSubheadings[]);
+const groupedHeadings: TocHeading[] = [];
+const headingStack: TocHeading[] = [];
+for (const heading of headings) {
+  const node: TocHeading = { ...heading, subheadings: [] };
+  while (headingStack.length && headingStack.at(-1)!.depth >= heading.depth) headingStack.pop();
+  const parent = headingStack.at(-1);
+  (parent ? parent.subheadings : groupedHeadings).push(node);
+  headingStack.push(node);
+}
 ---
 
 <MainLayout title={entry.data.title}>
   <!-- Flex 左右布局容器 -->
   <div class="article-grid reading-layout flex gap-6 items-start justify-center" id="content-wrapper">
     <!-- 左侧：目录（桌面端显示，移动端隐藏） -->
-    <div class="hidden lg:block w-[248px] flex-shrink-0 sticky top-[5.5rem]" id="toc-sidebar">
+    {headings.length > 0 && <nav aria-label="文章目录" class="hidden lg:block w-[248px] flex-shrink-0 sticky top-[5.5rem]" id="toc-sidebar">
       <div class="toc-header">
         <span class="toc-title">目录</span>
       </div>
       <ol class="toc-list" id="toc-list">
       {(()=>{
 
-        const h = (heading:HeadingWithSubheadings) => {
-          const hasChildren = heading.subheadings && heading.subheadings.length > 0;
+        const h = (heading:TocHeading) => {
+          const hasChildren = heading.subheadings.length > 0;
           return (
           <li class:list={[`toc-item`, hasChildren && 'has-children']}>
             <div class="toc-item-row">
-              <button class="toc-item-toggle" aria-label="折叠/展开" data-disabled={!hasChildren}>
+              {hasChildren ? <button type="button" class="toc-item-toggle" aria-label={`${heading.text}的小节`} aria-expanded="true" aria-controls={`toc-sub-${heading.slug}`}>
                 <svg class="toc-item-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                 </svg>
-              </button>
+              </button> : <span class="toc-item-toggle" data-disabled="true" aria-hidden="true"></span>}
               <a href={`#${heading.slug}`} class="toc-link">{heading.text}</a>
             </div>
-            { hasChildren && <ol class="toc-sublist"> { heading.subheadings.map((subheading) => h(subheading)) } </ol> }
+            { hasChildren && <ol class="toc-sublist" id={`toc-sub-${heading.slug}`}> { heading.subheadings.map((subheading) => h(subheading)) } </ol> }
           </li>
           )
         }
-        return grouppedHeadings.map((heading) => h(heading))
+        return groupedHeadings.map((heading) => h(heading))
 
       })()}
       </ol>
-    </div>
+    </nav>}
     <!-- 右侧：文章容器 -->
     <article class="site-surface reading-page flex-1 min-w-0 max-w-4xl">
       <header class="reading-header">
@@ -443,19 +439,26 @@ const grouppedHeadings = headings.reduce((array, heading) => {
     });
   }
 
+  const mobileToc = document.querySelector<HTMLDetailsElement>('.mobile-toc');
+  mobileToc?.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.target instanceof Element && event.target.closest('a[href^="#"]')) mobileToc.open = false;
+  });
+
   // 目录树状折叠功能
   (function() {
     const tocSidebar = document.getElementById('toc-sidebar');
     if (!tocSidebar) return;
 
     tocSidebar.addEventListener('click', (e) => {
-      const toggleBtn = e.target.closest('.toc-item-toggle');
+      const toggleBtn = e.target instanceof Element ? e.target.closest<HTMLButtonElement>('button.toc-item-toggle') : null;
       if (!toggleBtn) return;
 
       const tocItem = toggleBtn.closest('.toc-item');
       if (!tocItem) return;
 
-      tocItem.classList.toggle('collapsed');
+      const collapsed = tocItem.classList.toggle('collapsed');
+      toggleBtn.setAttribute('aria-expanded', String(!collapsed));
     });
   })();
 </script>
