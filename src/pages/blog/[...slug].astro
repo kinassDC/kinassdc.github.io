@@ -53,53 +53,10 @@ const grouppedHeadings = headings.reduce((array, heading) => {
 ---
 
 <MainLayout title={entry.data.title}>
-  <!-- 文章头部信息 - sticky 容器 -->
-  <div class="article-heading">
-
-
-
-    <div class="relative px-5 sm:px-8 py-8 lg:py-12">
-      <div class="flex items-center gap-4 mb-8">
-        <span class="px-3 py-1 archive-category text-[10px] font-bold rounded-sm tracking-widest uppercase">
-          {entry.data.category}
-        </span>
-        <time class="text-slate-400 text-xs font-medium tabular-nums">
-          {entry.data.pubDate.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\//g, '.')}
-        </time>
-      </div>
-
-      <div class="max-w-4xl">
-        <h1 class="text-4xl lg:text-4xl font-extrabold text-slate-800 leading-[1.25] tracking-tight mb-8">
-          {entry.data.title}
-        </h1>
-        
-        {entry.data.description && (
-          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
-            {entry.data.description}
-          </p>
-        )}
-      </div>
-
-      <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-8 text-[10px] font-bold text-slate-400 tracking-[0.2em] uppercase">
-        {entry.data.tags && entry.data.tags.length > 0 && (
-          <div class="flex flex-wrap gap-2">
-            {entry.data.tags.slice(0, 3).map(tag => (
-              <span class="hover:text-slate-900 transition-colors cursor-pointer transition-all duration-300">
-                <a href={`/tags/${tag}`} data-tag-tone={tagTone(tag)} class="keyword-chip inline-flex items-center gap-1">
-                  #{tag}
-                </a>
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
-  </div>
-
   <!-- Flex 左右布局容器 -->
-  <div class="article-grid flex gap-6 items-start justify-center py-6" id="content-wrapper">
+  <div class="article-grid reading-layout flex gap-6 items-start justify-center" id="content-wrapper">
     <!-- 左侧：目录（桌面端显示，移动端隐藏） -->
-    <div class="hidden lg:block w-[280px] flex-shrink-0 sticky top-[5.5rem]" id="toc-sidebar">
+    <div class="hidden lg:block w-[248px] flex-shrink-0 sticky top-[5.5rem]" id="toc-sidebar">
       <div class="toc-header">
         <span class="toc-title">目录</span>
       </div>
@@ -128,7 +85,25 @@ const grouppedHeadings = headings.reduce((array, heading) => {
       </ol>
     </div>
     <!-- 右侧：文章容器 -->
-    <article class="site-surface flex-1 min-w-0 max-w-4xl px-4 sm:px-8 py-8">
+    <article class="site-surface reading-page flex-1 min-w-0 max-w-4xl">
+      <header class="reading-header">
+        <div class="reading-meta">
+          <span class="archive-category">{entry.data.category}</span>
+          <time datetime={entry.data.pubDate.toISOString()}>
+            {entry.data.pubDate.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'UTC' }).replace(/\//g, '.')}
+          </time>
+        </div>
+        <h1>{entry.data.title}</h1>
+        {entry.data.description && <p class="reading-deck">{entry.data.description}</p>}
+        {!!entry.data.tags?.length && (
+          <ul class="reading-tags" aria-label="文章标签">
+            {entry.data.tags.slice(0, 3).map(tag => (
+              <li><a href={`/tags/${encodeURIComponent(tag)}/`} data-tag-tone={tagTone(tag)} class="keyword-chip">#{tag}</a></li>
+            ))}
+          </ul>
+        )}
+      </header>
+
       {headings.length > 0 && (
         <details class="mobile-toc lg:hidden">
           <summary>目录</summary>
@@ -243,6 +218,15 @@ const grouppedHeadings = headings.reduce((array, heading) => {
   .mobile-toc li { margin-inline-start: calc(var(--toc-depth) * .65rem); overflow-wrap: anywhere; }
   .mobile-toc a { display: flex; align-items: center; min-height: 2.75rem; color: var(--site-accent); }
   .mobile-toc a:hover { text-decoration: underline; }
+  .reading-layout { padding-block: clamp(1.15rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem); }
+  .reading-page { padding: clamp(1.15rem, 3.7vw, 3rem); }
+  .reading-header { margin-bottom: clamp(1.2rem, 3vw, 1.9rem); padding-bottom: clamp(1rem, 2.4vw, 1.55rem); border-bottom: 1px solid var(--sky-border); }
+  .reading-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem .8rem; font-size: .78rem; color: var(--site-muted); }
+  .reading-meta .archive-category { border-radius: .4rem; padding: .2rem .55rem; font-weight: 700; }
+  .reading-meta time { font-variant-numeric: tabular-nums; }
+  .reading-header h1 { margin: .67rem 0 0; color: var(--site-ink); font-size: clamp(1.8rem, 4.2vw, 2.65rem); font-weight: 800; line-height: 1.2; letter-spacing: -.035em; overflow-wrap: anywhere; }
+  .reading-deck { margin-top: .65rem; color: var(--site-muted); font-size: clamp(.96rem, 1.8vw, 1.08rem); line-height: 1.7; }
+  .reading-tags { display: flex; flex-wrap: wrap; gap: .32rem .48rem; margin-top: .8rem; font-size: .74rem; font-weight: 650; }
   .article-prose { overflow-wrap: anywhere; line-height: 1.8; }
   .article-prose :global(table) { display: block; max-width: 100%; overflow-x: auto; }
   /* 目录样式 */

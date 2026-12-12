@@ -29,22 +29,15 @@ const allTags = [...new Set(allPosts.flatMap(post => post.tags || []))].sort();
 
 <MainLayout title="文章归档 - 派小站">
   <section class="interior-shell">
-    <!-- 页面标题 -->
-    <header class="page-heading">
-      <div class="inline-flex items-center gap-3 mb-4">
-        <div class="h-px w-12 bg-blue-600"></div>
-        <span class="text-blue-600 text-sm font-black uppercase tracking-[0.3em]">Archives</span>
-        <div class="h-px w-12 bg-blue-600"></div>
+    <header class="archive-intro">
+      <p class="archive-eyebrow">浏览索引</p>
+      <div class="archive-title-row">
+        <h1>文章归档</h1>
+        <p>共 <span id="total-posts-count">{allPosts.length}</span> 篇</p>
       </div>
-      <h1 class="text-5xl font-black text-slate-900 tracking-tight mb-4">
-        文章归档
-      </h1>
-      <p class="text-slate-500 text-lg">
-        共收录 <span id="total-posts-count">{allPosts.length}</span> 篇文章
-      </p>
     </header>
 
-    <div class="site-surface archive-tools">
+    <div class="site-surface archive-tools archive-panel">
       <!-- 分类快捷筛选 -->
       <nav aria-label="归档分类" class="archive-filters flex flex-wrap gap-2">
         <a
@@ -188,6 +181,13 @@ const allTags = [...new Set(allPosts.flatMap(post => post.tags || []))].sort();
 </MainLayout>
 
 <style>
+  .archive-intro { padding-inline: .15rem; }
+  .archive-eyebrow { color: var(--site-accent); font-size: .75rem; font-weight: 750; letter-spacing: .12em; }
+  .archive-title-row { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .35rem 1rem; margin-top: .35rem; }
+  .archive-title-row h1 { color: var(--site-ink); font-size: clamp(2rem, 5.6vw, 2.85rem); font-weight: 800; line-height: 1.14; letter-spacing: -.04em; }
+  .archive-title-row > p { color: var(--site-muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+  :global(.pai-site) .archive-panel { margin-top: clamp(.85rem, 2vw, 1.2rem); }
+
   [data-archive-category][aria-current="true"] {
     background: var(--action-bg);
     color: var(--action-ink);
