@@ -9,6 +9,8 @@ image: "https://img.paistar.site/blog/3cfa5112-f70b-4b8a-a7a3-9c2a4d734ad8.jpg"
 
 三月是一个适合阅读的季节，春暖花开，心静自然凉。这个月我读了几本很有意思的书，在这里和大家分享。
 
+![摊开的书本上写满批注，旁边摆着书、杯子和蜡烛](https://img.paistar.site/blog/3cfa5112-f70b-4b8a-a7a3-9c2a4d734ad8.jpg)
+
 ## 技术类
 
 ### 《代码整洁之道》- Robert C. Martin
