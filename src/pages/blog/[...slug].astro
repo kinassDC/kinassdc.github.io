@@ -7,7 +7,7 @@ import { getCollection } from 'astro:content';
 
 // 生成所有文章的路径
 export async function getStaticPaths() {
-  const blogEntries = await getCollection('blog');
+  const blogEntries = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.isDraft);
   return blogEntries.map(entry => ({
     params: { slug: entry.slug },
     props: { entry },
@@ -19,7 +19,7 @@ const { entry } = Astro.props;
 const { Content, headings } = await entry.render();
 
 // 获取所有文章用于相关推荐（简单实现：同分类文章）
-const allPosts = await getCollection('blog');
+const allPosts = await getCollection('blog', ({ data }) => !data.isDraft);
 const relatedPosts = allPosts
   .filter(post => post.slug !== entry.slug && post.data.category === entry.data.category)
   .slice(0, 3);

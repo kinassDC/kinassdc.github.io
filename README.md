@@ -153,26 +153,17 @@ npm run preview
 
 ## 添加新文章
 
-1. 在 `src/content/blog/` 下创建新目录（目录名即为 slug）
-2. 创建 `index.md` 文件，添加 front matter：
+在仓库根目录运行（Windows PowerShell 和 Linux 终端都可用）：
 
-```markdown
----
-title: 我的文章标题
-pubDate: 2026-01-12
-description: 这是一篇文章的摘要
-category: 技术
-tags: [Astro, 前端开发]
-isDraft: false
-image: /images/cover.jpg
----
-
-# 文章正文
-
-这里是 Markdown 内容...
+```bash
+npm run new-post -- my-reading-notes "我的读书笔记" "生活"
 ```
 
-> **注意**：目录名不能包含空格、特殊字符或中文，否则会导致路由解析失败。
+命令会创建 `src/content/blog/my-reading-notes/index.md`，预填标题、北京时间日期、分类和草稿状态。目录名用小写字母、数字和短横线；不写分类时默认为「技术」。重复执行不会覆盖旧文章。
+
+1. 填写 `description` 和正文，标签与封面按需填写。用图床封面时，取消 `image` 那行的注释并填入公开图片直链。
+2. 运行 `npm run dev`，直接打开 `/blog/my-reading-notes/` 预览草稿。草稿不会出现在正式站点；但仓库是公开的，私密草稿不要推送。
+3. 准备好后把 `isDraft` 改为 `false`，运行 `npm run build`，然后提交并推送到 `main`。GitHub Pages 会先运行同样的构建检查，文章字段不符合要求时会停止部署。
 
 ## 特性
 

@@ -23,7 +23,7 @@ const blog = defineCollection({
   schema: z.object({
     // 文章标题（必需）
     // 示例: title: "我的第一篇博客"
-    title: z.string(),
+    title: z.string().trim().min(1, "请填写文章标题"),
 
     // 发布日期（必需）
     // 用于排序和显示，支持 Date 对象
@@ -43,7 +43,7 @@ const blog = defineCollection({
     // 文章分类（必需）
     // 用于主要分类，如：技术、生活等
     // 示例: category: "技术"
-    category: z.string(),
+    category: z.string().trim().min(1, "请填写文章分类"),
 
     // 是否为草稿（可选，默认为 false）
     // 设置为 true 时文章不会在列表中显示
@@ -53,7 +53,10 @@ const blog = defineCollection({
     // 文章封面图（可选）
     // 支持本地路径或外部 URL
     // 示例: image: "/images/article-cover.jpg"
-    image: z.string().optional(),
+    image: z.string().trim().min(1, "封面链接不能为空，或移除 image 字段").optional(),
+  }).refine(({ isDraft, description }) => isDraft || description.trim().length > 0, {
+    path: ["description"],
+    message: "发布前请填写文章摘要（description）",
   }),
 });
 
