@@ -129,6 +129,12 @@ const grouppedHeadings = headings.reduce((array, heading) => {
     </div>
     <!-- 右侧：文章容器 -->
     <article class="site-surface flex-1 min-w-0 max-w-4xl px-4 sm:px-8 py-8">
+      {entry.data.image && (
+        <figure class="article-cover">
+          <img src={entry.data.image} alt="" decoding="async" />
+        </figure>
+      )}
+
       <!-- 文章正文 -->
       <div class="article-prose prose prose-slate max-w-none">
         <Content />
@@ -220,6 +226,20 @@ const grouppedHeadings = headings.reduce((array, heading) => {
 </MainLayout>
 
 <style>
+  .article-cover {
+    margin: 0 0 clamp(1.25rem, 4vw, 2rem);
+  }
+
+  .article-cover img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: min(60vh, 28rem);
+    margin-inline: auto;
+    border-radius: .9rem;
+  }
+
   .article-prose { overflow-wrap: anywhere; line-height: 1.8; }
   .article-prose :global(table) { display: block; max-width: 100%; overflow-x: auto; }
   /* 目录样式 */
