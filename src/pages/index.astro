@@ -107,10 +107,10 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
                 <h3 class="post-title">{post.title}</h3>
               </a>
               <p class="post-description">{post.description}</p>
+              <time class="entry-date" datetime={post.pubDate.toISOString()}>{formatter.format(post.pubDate)}</time>
               {!!post.tags?.length && <div class="post-tags-container flex flex-wrap gap-2">
                 {post.tags.map((tag) => <a class="home-entry-tag" data-tag-tone={tagTone(tag)} href={`/tags/${encodeURIComponent(tag)}`}>{tag}</a>)}
               </div>}
-              <time class="entry-date" datetime={post.pubDate.toISOString()}>{formatter.format(post.pubDate)}</time>
             </div>
           </article>
         ))}
@@ -137,8 +137,8 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
           <h3 class="post-title"></h3>
         </a>
         <p class="post-description"></p>
-        <div class="post-tags-container flex flex-wrap gap-2"></div>
         <time class="entry-date"></time>
+        <div class="post-tags-container flex flex-wrap gap-2"></div>
       </div>
     </article>
   </template>
@@ -187,7 +187,7 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
   .home-entry .home-entry-content, .home-entry:hover .home-entry-content { background:none; padding:clamp(.95rem,2vw,1.35rem); }
   .home-entry .home-entry-content { display:flex; flex-direction:column; flex:1; }
   .entry-meta { margin-bottom:.48rem; }
-  .entry-date { align-self:flex-end; margin-top:auto; padding-top:.6rem; font-size:.73rem; color:var(--muted); }
+  .entry-date { align-self:flex-end; margin-top:.55rem; white-space:nowrap; font-size:.73rem; color:var(--muted); }
   .home-entry .category-tag { margin:0; background:none; color:var(--category-ink); box-shadow:none; padding:0; display:inline-flex; gap:.4rem; align-items:center; font-size:.73rem; letter-spacing:.035em; }
   .home-entry .category-tag::before { content:""; width:.42rem; height:.42rem; border-radius:50%; background:currentColor; }
   .home-entry .post-thumbnail { height:auto; aspect-ratio:16 / 9; margin-bottom:.8rem; }
@@ -195,7 +195,7 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
   .home-entry .post-title, .home-entry:hover .post-title { color:var(--ink); background:none; -webkit-text-fill-color:currentColor; margin-bottom:.55rem; font-size:1.12rem; }
   .home-entry-link { color:var(--ink); }
   .home-entry .post-description { margin:0; color:var(--muted); }
-  .home-entry .post-tags-container { margin-top:.65rem; }
+  .home-entry .post-tags-container { margin-top:.35rem; }
   .post-status, .empty-home { color:var(--muted); font-size:.9rem; }
   .post-status:not(:empty) { margin-bottom:.65rem; }
   #load-more-btn.hidden { display:none; }
