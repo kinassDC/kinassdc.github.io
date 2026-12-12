@@ -4,6 +4,7 @@ pubDate: 2025-02-20
 description: "在忙碌的工作之余，学会发现和珍惜生活中的小确幸，让平淡的日子闪闪发光。"
 category: "生活"
 tags: ["随笔", "生活", "感悟"]
+image: "https://img.paistar.site/blog/174c8c2e-477e-4681-871c-a266f20eefc8.jpg"
 ---
 
 ## 前言
