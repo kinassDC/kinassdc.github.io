@@ -1,6 +1,7 @@
 ---
 import { tagTone } from '../lib/tagTone';
 import MainLayout from '../layouts/MainLayout.astro';
+import ExploreShelf from '../components/ExploreShelf.astro';
 import { getLeanPosts } from '../lib/blog';
 import { topicLabel } from '../lib/topicLabel';
 
@@ -15,6 +16,16 @@ const formatter = new Intl.DateTimeFormat('zh-CN', {
   year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
 });
 const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURIComponent).join('/')}`;
+const shelf = [
+  { slug: 'lenet-5', label: '拆个原理', tone: 'ai', note: '一个手写数字，怎么一步步变成分类结果？从 LeNet-5 看起。' },
+  { slug: 'astro-tutorial', label: '做点东西', tone: 'tech', note: '想做一个自己的小站？先看 Astro 怎么让静态页面也能交互。' },
+  { slug: 'weekend-reflections', label: '歇一会儿', tone: 'life', note: '先不聊框架。把周末的第一杯咖啡，留给一篇随笔。' },
+];
+const shelfPicks = shelf.flatMap(pick => {
+  const post = posts.find(entry => entry.slug === pick.slug);
+  return post ? [{ ...pick, title: post.title, href: postHref(post.slug) }] : [];
+});
+const shelfDestinations = posts.filter(post => post.slug !== featured?.slug).map(post => postHref(post.slug));
 ---
 <MainLayout>
   <div class="home-shell">
@@ -85,6 +96,8 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
         </a>
       </section>
     )}
+
+    <ExploreShelf picks={shelfPicks} destinations={shelfDestinations} />
 
     <section class="home-posts" aria-labelledby="recent-posts">
       <div class="posts-heading">

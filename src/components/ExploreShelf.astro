@@ -1,0 +1,58 @@
+---
+interface Props {
+  picks: { title: string; href: string; note: string; label: string; tone: string }[];
+  destinations: string[];
+}
+const { picks, destinations } = Astro.props;
+---
+{picks.length > 0 && <section class="explore-shelf" aria-labelledby="explore-title">
+  <div class="shelf-header">
+    <div>
+      <h2 id="explore-title">逛逛派小站</h2>
+      <p>看你今天想读点什么。</p>
+    </div>
+    {destinations.length > 0 && <a class="shelf-surprise" href={destinations[0]} data-shelf-surprise={JSON.stringify(destinations)}>
+      <span aria-hidden="true">✦</span> 随便翻一篇
+    </a>}
+  </div>
+  <ul class="shelf-picks">
+    {picks.map(pick => <li>
+      <a class="shelf-pick" href={pick.href}>
+        <span class="shelf-label" data-tone={pick.tone}>{pick.label}</span>
+        <h3>{pick.title}</h3>
+        <p>{pick.note}</p>
+      </a>
+    </li>)}
+  </ul>
+</section>}
+
+<style>
+  .explore-shelf { margin-block-start:clamp(1.4rem,4vw,2.7rem); padding:clamp(1rem,3vw,1.6rem); background:var(--site-surface); border:1px solid var(--sky-border); border-radius:1.15rem; }
+  .shelf-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.55rem 1rem; padding-bottom:.85rem; }
+  .shelf-header h2 { color:var(--site-ink); font-size:clamp(1.3rem,3vw,1.65rem); font-weight:800; line-height:1.25; }
+  .shelf-header p, .shelf-pick p { color:var(--site-muted); line-height:1.55; font-size:.86rem; margin-top:.3rem; }
+  .shelf-surprise { display:inline-flex; align-items:center; gap:.4rem; min-height:44px; padding:0 .7rem; color:var(--site-accent); background:var(--sky-wash); border-radius:.6rem; font-size:.86rem; font-weight:750; }
+  .shelf-surprise:hover { background:var(--sky-panel); }
+  .shelf-picks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--sky-border); }
+  .shelf-picks li + li { border-inline-start:1px solid var(--sky-border); }
+  .shelf-pick { display:block; min-height:100%; padding:.9rem clamp(.6rem,2vw,1rem); color:var(--site-ink); border-radius:.5rem; overflow-wrap:anywhere; }
+  .shelf-pick h3 { font-size:.98rem; font-weight:750; line-height:1.4; margin-top:.45rem; }
+  .shelf-pick:hover { background:var(--sky-wash); }
+  .shelf-pick:hover h3 { text-decoration:underline; text-underline-offset:.18em; }
+  .shelf-label { display:inline-block; border-radius:.35rem; padding:.2rem .48rem; font-size:.73rem; font-weight:700; background:var(--sky-panel); color:#215770; }
+  .shelf-label[data-tone="ai"] { background:#f1eafd; color:#624583; }
+  .shelf-label[data-tone="life"] { background:#fbeaf1; color:#874664; }
+  @media (max-width:640px) {
+    .shelf-picks { grid-template-columns:1fr; }
+    .shelf-picks li + li { border-inline-start:0; border-top:1px solid var(--sky-border); }
+    .shelf-pick { padding-inline:.35rem; }
+  }
+</style>
+
+<script>
+  const surprise = document.querySelector<HTMLAnchorElement>('[data-shelf-surprise]');
+  if (surprise) {
+    const rows: string[] = JSON.parse(surprise.dataset.shelfSurprise ?? '[]');
+    if (rows.length) surprise.href = rows[Math.floor(Math.random() * rows.length)];
+  }
+</script>
