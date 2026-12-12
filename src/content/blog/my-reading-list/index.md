@@ -4,6 +4,7 @@ pubDate: 2025-03-01
 description: "分享我最近阅读的几本好书，涵盖技术、哲学和文学等领域。"
 category: "生活"
 tags: ["阅读", "书单", "分享"]
+isFeatured: true
 image: "https://img.paistar.site/blog/3cfa5112-f70b-4b8a-a7a3-9c2a4d734ad8.jpg"
 ---
 

@@ -9,21 +9,33 @@ const posts = await getLeanPosts();
 // Match the static /api/posts/[page].json pagination.
 const pageSize = 9;
 const firstPage = posts.slice(0, pageSize);
-const featured = posts.find(post => post.slug === 'my-reading-list' && post.image)
+const featured = posts.find(post => post.isFeatured && post.image)
   ?? firstPage.find(post => post.image);
 const recent = firstPage.filter(post => post.slug !== featured?.slug);
 const formatter = new Intl.DateTimeFormat('zh-CN', {
   year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
 });
 const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURIComponent).join('/')}`;
-const shelf = [
-  { slug: 'lenet-5', label: '拆个原理', tone: 'ai', note: '一个手写数字，怎么一步步变成分类结果？从 LeNet-5 看起。' },
-  { slug: 'astro-tutorial', label: '做点东西', tone: 'tech', note: '想做一个自己的小站？先看 Astro 怎么让静态页面也能交互。' },
-  { slug: 'weekend-reflections', label: '歇一会儿', tone: 'life', note: '先不聊框架。把周末的第一杯咖啡，留给一篇随笔。' },
+const shelfSections = [
+  { group: 'ai', label: '拆个原理', tone: 'ai' },
+  { group: 'tech', label: '做点东西', tone: 'tech' },
+  { group: 'life', label: '歇一会儿', tone: 'life' },
 ];
-const shelfPicks = shelf.flatMap(pick => {
-  const post = posts.find(entry => entry.slug === pick.slug);
-  return post ? [{ ...pick, title: post.title, href: postHref(post.slug) }] : [];
+const shelfGroup = (post: typeof posts[number]) => {
+  const topic = topicLabel(post.category, post.tags);
+  if (topic === '生活随笔') return 'life';
+  if (topic === 'AI 与模型') return 'ai';
+  return 'tech';
+};
+const shelfPicks = shelfSections.flatMap(section => {
+  const post = posts.find(post => post.slug !== featured?.slug && shelfGroup(post) === section.group);
+  return post ? [{
+    label: section.label,
+    tone: section.tone,
+    title: post.title,
+    note: post.description,
+    href: postHref(post.slug),
+  }] : [];
 });
 const shelfDestinations = posts.filter(post => post.slug !== featured?.slug).map(post => postHref(post.slug));
 ---

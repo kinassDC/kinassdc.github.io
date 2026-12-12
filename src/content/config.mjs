@@ -50,6 +50,9 @@ const blog = defineCollection({
     // 示例: isDraft: true
     isDraft: z.boolean().default(false),
 
+    // 可选：首页精选需要同时设置 image
+    isFeatured: z.boolean().default(false),
+
     // 文章封面图（可选）
     // 支持本地路径或外部 URL
     // 示例: image: "/images/article-cover.jpg"

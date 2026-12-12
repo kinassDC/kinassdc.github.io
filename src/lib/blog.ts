@@ -19,6 +19,7 @@ export async function getLeanPosts() {
       pubDate: post.data.pubDate,
       category: post.data.category,
       tags: post.data.tags,
+      isFeatured: post.data.isFeatured,
       image: post.data.image, // 包含可选的图片字段
     }));
 }
