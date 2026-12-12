@@ -52,6 +52,8 @@ git commit -m "发布三月读书笔记"
 git push origin main
 ```
 
+构建完成后会检查站内图片和 `img.paistar.site` 图床地址；如果缺图、返回非图片或网络暂时不可达，会在终端和 GitHub Actions 给出提示，不会阻止部署。也可以在构建后单独运行 `npm run check:images`。
+
 推送后到仓库的 **Actions** 查看「Deploy to GitHub Pages」是否成功。成功后打开 `https://blog.paistar.site/blog/march-reading-notes/` 检查正文；首页卡片如果不在第一屏，可点「加载更多」。
 
 ## 技术栈

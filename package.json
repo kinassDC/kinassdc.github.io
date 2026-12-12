@@ -6,6 +6,8 @@
     "dev": "astro dev",
     "new-post": "node scripts/new-post.mjs",
     "build": "astro build",
+    "postbuild": "npm run check:images",
+    "check:images": "node scripts/check-images.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

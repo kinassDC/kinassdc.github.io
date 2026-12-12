@@ -129,6 +129,21 @@ const grouppedHeadings = headings.reduce((array, heading) => {
     </div>
     <!-- 右侧：文章容器 -->
     <article class="site-surface flex-1 min-w-0 max-w-4xl px-4 sm:px-8 py-8">
+      {headings.length > 0 && (
+        <details class="mobile-toc lg:hidden">
+          <summary>目录</summary>
+          <nav aria-label="文章目录">
+            <ul>
+              {headings.map(heading => (
+                <li style={`--toc-depth: ${Math.min(heading.depth - minDepth, 3)}`}>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </details>
+      )}
+
       <!-- 文章正文 -->
       <div class="article-prose prose prose-slate max-w-none">
         <Content />
@@ -221,6 +236,13 @@ const grouppedHeadings = headings.reduce((array, heading) => {
 
 <style>
 
+  .article-prose :global(:is(h1,h2,h3,h4,h5,h6)[id]) { scroll-margin-top: 5.5rem; }
+  .mobile-toc { margin-bottom: 1.4rem; padding: .8rem 1rem; border: 1px solid var(--sky-border); border-radius: .85rem; background: var(--sky-wash); }
+  .mobile-toc summary { min-height: 1.6rem; cursor: pointer; font-weight: 700; color: var(--site-ink); }
+  .mobile-toc ul { margin-top: .5rem; }
+  .mobile-toc li { margin-inline-start: calc(var(--toc-depth) * .65rem); overflow-wrap: anywhere; }
+  .mobile-toc a { display: flex; align-items: center; min-height: 2.75rem; color: var(--site-accent); }
+  .mobile-toc a:hover { text-decoration: underline; }
   .article-prose { overflow-wrap: anywhere; line-height: 1.8; }
   .article-prose :global(table) { display: block; max-width: 100%; overflow-x: auto; }
   /* 目录样式 */
