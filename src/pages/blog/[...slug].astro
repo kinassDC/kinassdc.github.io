@@ -184,6 +184,16 @@ const grouppedHeadings = headings.reduce((array, heading) => {
   .reading-deck { margin-top: .65rem; color: var(--site-muted); font-size: clamp(.96rem, 1.8vw, 1.08rem); line-height: 1.7; }
   .reading-tags { display: flex; flex-wrap: wrap; gap: .32rem .48rem; margin-top: .8rem; font-size: .74rem; font-weight: 650; }
   .article-prose { overflow-wrap: anywhere; line-height: 1.8; }
+  .article-prose :global(img) {
+    display:block;
+    max-width:100%;
+    height:auto;
+    margin:clamp(1rem, 3vw, 1.7rem) auto;
+    border-radius:clamp(.6rem, 2vw, .95rem);
+    outline:1px solid var(--sky-border);
+    outline-offset:-1px;
+    box-shadow:none;
+  }
   @media (max-width: 639px) {
     .article-prose { font-size: 1rem; line-height: 1.75; }
     .article-prose :global(p) { font-size: 1rem; line-height: 1.75; }
