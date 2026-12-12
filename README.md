@@ -161,7 +161,7 @@ npm run new-post -- my-reading-notes "我的读书笔记" "生活"
 
 命令会创建 `src/content/blog/my-reading-notes/index.md`，预填标题、北京时间日期、分类和草稿状态。目录名用小写字母、数字和短横线；不写分类时默认为「技术」。重复执行不会覆盖旧文章。
 
-1. 填写 `description` 和正文，标签与封面按需填写。用图床封面时，取消 `image` 那行的注释并填入公开图片直链。
+1. 填写 `description` 和正文，标签与封面按需填写。首页卡片封面填在 `image` 字段；正文配图请在正文里用 `![图片说明](公开图片直链)` 单独插入。封面不会自动显示在文章正文页。
 2. 运行 `npm run dev`，直接打开 `/blog/my-reading-notes/` 预览草稿。草稿不会出现在正式站点；但仓库是公开的，私密草稿不要推送。
 3. 准备好后把 `isDraft` 改为 `false`，运行 `npm run build`，然后提交并推送到 `main`。GitHub Pages 会先运行同样的构建检查，文章字段不符合要求时会停止部署。
 
