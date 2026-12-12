@@ -8,6 +8,9 @@ const posts = await getLeanPosts();
 // Match the static /api/posts/[page].json pagination.
 const pageSize = 9;
 const firstPage = posts.slice(0, pageSize);
+const featured = posts.find(post => post.slug === 'my-reading-list' && post.image)
+  ?? firstPage.find(post => post.image);
+const recent = firstPage.filter(post => post.slug !== featured?.slug);
 const formatter = new Intl.DateTimeFormat('zh-CN', {
   year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
 });
@@ -67,6 +70,22 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
       </div>
     </section>
 
+    {featured && (
+      <section class="home-featured" aria-labelledby="featured-title">
+        <a class="feature-link" href={postHref(featured.slug)}>
+          <div class="feature-photo">
+            <img src={featured.image} alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="feature-copy">
+            <p class="home-kicker">精选文章 <span aria-hidden="true"></span> {featured.category}</p>
+            <h2 id="featured-title">{featured.title}</h2>
+            <p class="feature-description">{featured.description}</p>
+            <span class="feature-read">阅读全文 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </section>
+    )}
+
     <section class="home-posts" aria-labelledby="recent-posts">
       <div class="posts-heading">
         <div>
@@ -76,22 +95,22 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
         <a class="archive-link" href="/posts">全部文章 <span aria-hidden="true">→</span></a>
       </div>
 
-      <div class="post-grid home-post-grid" id="post-grid">
-        {firstPage.map((post) => (
+      <div class="post-grid home-post-grid" id="post-grid" data-featured-slug={featured?.slug}>
+        {recent.map((post) => (
           <article class="post-card home-entry">
             <div class="post-content home-entry-content">
-              <span class="category-tag">{topicLabel(post.category, post.tags)}</span>
+              <div class="entry-meta">
+                <span class="category-tag">{topicLabel(post.category, post.tags)}</span>
+                <time datetime={post.pubDate.toISOString()}>{formatter.format(post.pubDate)}</time>
+              </div>
               {post.image && <div class="post-thumbnail"><img src={post.image} alt="" loading="lazy" /></div>}
               <a class="block home-entry-link" href={postHref(post.slug)}>
                 <h3 class="post-title">{post.title}</h3>
               </a>
               <p class="post-description">{post.description}</p>
-              {!!post.tags?.length && <div class="post-tags-container flex flex-wrap gap-2 mb-4">
+              {!!post.tags?.length && <div class="post-tags-container flex flex-wrap gap-2">
                 {post.tags.map((tag) => <a class="home-entry-tag" data-tag-tone={tagTone(tag)} href={`/tags/${encodeURIComponent(tag)}`}>{tag}</a>)}
               </div>}
-              <div class="post-footer">
-                <time datetime={post.pubDate.toISOString()}>{formatter.format(post.pubDate)}</time>
-              </div>
             </div>
           </article>
         ))}
@@ -112,16 +131,13 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
   <template id="post-card-template">
     <article class="post-card home-entry">
       <div class="post-content home-entry-content">
-        <span class="category-tag"></span>
+        <div class="entry-meta"><span class="category-tag"></span><time></time></div>
         <div class="post-thumbnail"></div>
         <a class="block home-entry-link">
           <h3 class="post-title"></h3>
         </a>
         <p class="post-description"></p>
-        <div class="post-tags-container flex flex-wrap gap-2 mb-4"></div>
-        <div class="post-footer">
-          <time></time>
-        </div>
+        <div class="post-tags-container flex flex-wrap gap-2"></div>
       </div>
     </article>
   </template>
@@ -148,35 +164,50 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
   .art-caption, .art-footer { display:flex; align-items:center; gap:.45rem; font:700 .67rem/1.2 ui-monospace,monospace; letter-spacing:.07em; }
 
   .art-orbit { width:100%; max-height:14rem; margin-inline:auto; display:block; }
-  .home-posts { margin-top:clamp(2rem,6vw,4rem); }
+  .home-featured { margin-top:clamp(1.25rem,3vw,2rem); }
+  .feature-link { display:grid; grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr); min-width:0; overflow:hidden; background:var(--card-surface); border:1px solid var(--line); border-radius:1.25rem; color:var(--ink); }
+  .feature-photo { position:relative; min-height:12rem; background:var(--sky-panel); }
+  .feature-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 55%; }
+  .feature-copy { align-self:center; min-width:0; padding:clamp(1rem,3vw,2.2rem); overflow-wrap:anywhere; }
+  .feature-copy h2 { margin:.5rem 0; font-size:clamp(1.35rem,3vw,2rem); font-weight:800; line-height:1.28; letter-spacing:-.035em; }
+  .feature-description { color:var(--muted); line-height:1.7; font-size:clamp(.9rem,2vw,1rem); }
+  .feature-read { display:inline-flex; gap:.45rem; margin-top:.8rem; color:var(--accent); font-weight:750; font-size:.84rem; }
+  .feature-link:hover, .home-entry:hover { border-color:#9ac9ea; }
+  .feature-link:hover .feature-read { text-decoration:underline; text-underline-offset:.23em; }
+  .home-posts { margin-top:clamp(1.65rem,4vw,3.2rem); }
   .posts-heading { display:flex; align-items:flex-end; flex-wrap:wrap; justify-content:space-between; gap:.5rem 1rem; margin-bottom:1.1rem; }
   .posts-heading h2 { margin-top:.25rem; font-size:clamp(1.65rem,4vw,2.35rem); font-weight:800; line-height:1.22; letter-spacing:-.03em; }
   .archive-link { display:inline-flex; min-height:44px; align-items:center; gap:.35rem; color:var(--accent); font-size:.9rem; font-weight:700; }
   .archive-link:hover, .home-entry-link:hover { text-decoration:underline !important; text-underline-offset:.24em; }
   .home-shell a:focus-visible, .home-shell button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-  .home-post-grid { gap:.9rem; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .home-post-grid { gap:.9rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
   .home-entry, .home-entry:hover { padding:0; background:var(--card-surface); border-color:var(--line); transform:none; box-shadow:none; overflow-wrap:anywhere; }
   .home-entry:hover { border-color:#9ac9ea; }
   .home-entry .home-entry-content, .home-entry:hover .home-entry-content { background:none; padding:clamp(.95rem,2vw,1.35rem); }
-  .home-entry .category-tag { background:none; color:var(--category-ink); box-shadow:none; padding:0; display:inline-flex; gap:.4rem; align-items:center; font-size:.73rem; letter-spacing:.035em; margin-bottom:.65rem; }
+  .entry-meta { display:flex; justify-content:space-between; align-items:baseline; gap:.3rem .6rem; flex-wrap:wrap; margin-bottom:.48rem; }
+  .entry-meta time { font-size:.73rem; color:var(--muted); }
+  .home-entry .category-tag { margin:0; background:none; color:var(--category-ink); box-shadow:none; padding:0; display:inline-flex; gap:.4rem; align-items:center; font-size:.73rem; letter-spacing:.035em; }
   .home-entry .category-tag::before { content:""; width:.42rem; height:.42rem; border-radius:50%; background:currentColor; }
   .home-entry .post-thumbnail { height:auto; aspect-ratio:16 / 9; margin-bottom:.8rem; }
   .home-entry .post-thumbnail img, .home-entry:hover .post-thumbnail img { filter:none; transform:none; }
   .home-entry .post-title, .home-entry:hover .post-title { color:var(--ink); background:none; -webkit-text-fill-color:currentColor; margin-bottom:.55rem; font-size:1.12rem; }
   .home-entry-link { color:var(--ink); }
-  .home-entry .post-description { color:var(--muted); margin-bottom:.8rem; }
-  .home-entry .post-footer time { color:var(--muted); font-size:.72rem; }
-  .home-entry .post-footer { padding-top:.62rem; }
+  .home-entry .post-description { margin:0; color:var(--muted); }
+  .home-entry .post-tags-container { margin-top:.65rem; }
   .post-status, .empty-home { color:var(--muted); font-size:.9rem; }
   .post-status:not(:empty) { margin-bottom:.65rem; }
   #load-more-btn.hidden { display:none; }
   .home-entry :global(.home-entry-tag) { background:var(--tag-bg); color:var(--tag-ink); border-radius:.35rem; padding:.25rem .55rem; font-size:.72rem; }
   .home-entry :global(.home-entry-tag:hover) { background:var(--tag-hover); color:var(--tag-ink); text-decoration:underline !important; }
   .home-entry :global(.home-entry-tag:focus-visible), .home-entry-link:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-  @media (max-width:900px) { .home-post-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width:640px) {
-    .home-hero { grid-template-columns:minmax(0,1fr); gap:1.15rem; }
-    .home-shell { padding-top:1.25rem; }
+    .home-hero { grid-template-columns:minmax(0,1fr); gap:.85rem; }
+    .home-shell { padding-top:1rem; }
+    .hero-copy h1 { font-size:clamp(2.65rem, 12vw, 3.25rem); }
+    .hero-description { margin-top:.65rem; }
+    .hero-actions { margin-top:.9rem; }
+    .feature-link { grid-template-columns:minmax(0,1fr); }
+    .feature-photo { min-height:0; aspect-ratio:2.35; }
     .home-posts { margin-top:1.5rem; }
     .hero-art .art-orbit { height:5.4rem; }
 
@@ -374,11 +405,11 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
         const response = await fetch(`/api/posts/${nextPage}.json`);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data: PostsResponse = await response.json();
-        const cards = data.posts.map(post => createCard(template, post));
+        const cards = data.posts.filter(post => post.slug !== grid.dataset.featuredSlug).map(post => createCard(template, post));
         grid.append(...cards);
         nextPage += 1;
-        status.textContent = cards.length ? `已加载 ${cards.length} 篇文章。` : '没有更多文章了。';
-        if (!data.hasNext || !cards.length) button.classList.add('hidden');
+        status.textContent = cards.length ? `已加载 ${cards.length} 篇文章。` : (data.hasNext ? '可以继续加载。' : '没有更多文章了。');
+        if (!data.hasNext) button.classList.add('hidden');
       } catch {
         status.textContent = '文章加载失败，已显示的文章不受影响。';
         buttonText.textContent = '重试';
