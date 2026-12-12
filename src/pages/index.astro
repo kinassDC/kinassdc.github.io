@@ -101,7 +101,6 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
             <div class="post-content home-entry-content">
               <div class="entry-meta">
                 <span class="category-tag">{topicLabel(post.category, post.tags)}</span>
-                <time datetime={post.pubDate.toISOString()}>{formatter.format(post.pubDate)}</time>
               </div>
               {post.image && <div class="post-thumbnail"><img src={post.image} alt="" loading="lazy" /></div>}
               <a class="block home-entry-link" href={postHref(post.slug)}>
@@ -111,6 +110,7 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
               {!!post.tags?.length && <div class="post-tags-container flex flex-wrap gap-2">
                 {post.tags.map((tag) => <a class="home-entry-tag" data-tag-tone={tagTone(tag)} href={`/tags/${encodeURIComponent(tag)}`}>{tag}</a>)}
               </div>}
+              <time class="entry-date" datetime={post.pubDate.toISOString()}>{formatter.format(post.pubDate)}</time>
             </div>
           </article>
         ))}
@@ -131,13 +131,14 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
   <template id="post-card-template">
     <article class="post-card home-entry">
       <div class="post-content home-entry-content">
-        <div class="entry-meta"><span class="category-tag"></span><time></time></div>
+        <div class="entry-meta"><span class="category-tag"></span></div>
         <div class="post-thumbnail"></div>
         <a class="block home-entry-link">
           <h3 class="post-title"></h3>
         </a>
         <p class="post-description"></p>
         <div class="post-tags-container flex flex-wrap gap-2"></div>
+        <time class="entry-date"></time>
       </div>
     </article>
   </template>
@@ -184,8 +185,9 @@ const postHref = (slug: string) => `/blog/${slug.split('/').map(encodeURICompone
   .home-entry, .home-entry:hover { padding:0; background:var(--card-surface); border-color:var(--line); transform:none; box-shadow:none; overflow-wrap:anywhere; }
   .home-entry:hover { border-color:#9ac9ea; }
   .home-entry .home-entry-content, .home-entry:hover .home-entry-content { background:none; padding:clamp(.95rem,2vw,1.35rem); }
-  .entry-meta { display:flex; justify-content:space-between; align-items:baseline; gap:.3rem .6rem; flex-wrap:wrap; margin-bottom:.48rem; }
-  .entry-meta time { font-size:.73rem; color:var(--muted); }
+  .home-entry .home-entry-content { display:flex; flex-direction:column; flex:1; }
+  .entry-meta { margin-bottom:.48rem; }
+  .entry-date { align-self:flex-end; margin-top:auto; padding-top:.6rem; font-size:.73rem; color:var(--muted); }
   .home-entry .category-tag { margin:0; background:none; color:var(--category-ink); box-shadow:none; padding:0; display:inline-flex; gap:.4rem; align-items:center; font-size:.73rem; letter-spacing:.035em; }
   .home-entry .category-tag::before { content:""; width:.42rem; height:.42rem; border-radius:50%; background:currentColor; }
   .home-entry .post-thumbnail { height:auto; aspect-ratio:16 / 9; margin-bottom:.8rem; }
