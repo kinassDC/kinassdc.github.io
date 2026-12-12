@@ -4,6 +4,7 @@ pubDate: 2025-03-01
 description: "分享我最近阅读的几本好书，涵盖技术、哲学和文学等领域。"
 category: "生活"
 tags: ["阅读", "书单", "分享"]
+image: "https://img.paistar.site/blog/3cfa5112-f70b-4b8a-a7a3-9c2a4d734ad8.jpg"
 ---
 
 三月是一个适合阅读的季节，春暖花开，心静自然凉。这个月我读了几本很有意思的书，在这里和大家分享。
