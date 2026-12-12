@@ -2,6 +2,58 @@
 
 一个基于 Astro 构建的现代个人博客，采用内容优先的设计理念，专注于技术与生活的记录与分享。
 
+## 新建一篇文章
+
+### 1. 创建草稿
+
+在博客仓库根目录运行（Windows PowerShell 和 Linux 终端都可以）。如果是第一次使用这个仓库，先运行 `npm ci` 安装依赖。
+
+```bash
+npm run new-post -- march-reading-notes "三月读书笔记" "生活"
+```
+
+命令会创建 **`src/content/blog/march-reading-notes/index.md`**，自动填好标题、北京时间日期和分类。第一个参数是文章的目录名，也是网址的一部分，只用小写字母、数字和短横线；第三个参数可省略，默认分类是「技术」。同名目录不会被覆盖。
+
+### 2. 填摘要和正文
+
+打开刚生成的 `index.md`。两条 `---` 之间是文章信息，第二条 `---` 下面写正文。已有 Obsidian 笔记的话，把正文复制到这里，别把原笔记顶部的 `---` 配置重复粘贴进来。
+
+```markdown
+---
+title: "三月读书笔记"
+pubDate: 2026-12-13
+description: "记录这段时间读过的书和几点收获。"
+category: "生活"
+tags: ["阅读", "笔记"]
+isDraft: true
+# image: "https://img.paistar.site/blog/example-cover.jpg"
+---
+
+从这里开始写正文，可以直接用 Markdown 标题、列表和代码块。
+
+## 读书心得
+```
+
+- **首页卡片封面**：可选。去掉 `image` 前面的 `#`，换成图床的公开直链。它不会自动出现在正文。
+- **正文配图**：在正文要放图的位置写 `![图片说明](图片直链)`。Obsidian 的 `![[本地图片.png]]` 先换成这种标准 Markdown 写法，并使用公开图片直链。
+
+### 3. 本地预览
+
+运行 `npm run dev`，打开 [http://localhost:4321/blog/march-reading-notes/](http://localhost:4321/blog/march-reading-notes/)；把网址里的 `march-reading-notes` 换成你自己的目录名。草稿可以本地预览，不会生成正式页面，但仓库是公开的，**私人笔记和草稿不要推送到 GitHub**。
+
+### 4. 确认后发布
+
+确认正文没有私人内容，填好 `description`，把 `isDraft` 改为 `false`。先运行 `npm run build`，通过后再提交这篇文章。下面以示例目录为准，执行前确认你在 `main` 分支。
+
+```bash
+npm run build
+git add -- src/content/blog/march-reading-notes/
+git commit -m "发布三月读书笔记"
+git push origin main
+```
+
+推送后到仓库的 **Actions** 查看「Deploy to GitHub Pages」是否成功。成功后打开 `https://blog.paistar.site/blog/march-reading-notes/` 检查正文；首页卡片如果不在第一屏，可点「加载更多」。
+
 ## 技术栈
 
 | 技术 | 版本 | 说明 |
@@ -150,20 +202,6 @@ npm run build
 ```bash
 npm run preview
 ```
-
-## 添加新文章
-
-在仓库根目录运行（Windows PowerShell 和 Linux 终端都可用）：
-
-```bash
-npm run new-post -- my-reading-notes "我的读书笔记" "生活"
-```
-
-命令会创建 `src/content/blog/my-reading-notes/index.md`，预填标题、北京时间日期、分类和草稿状态。目录名用小写字母、数字和短横线；不写分类时默认为「技术」。重复执行不会覆盖旧文章。
-
-1. 填写 `description` 和正文，标签与封面按需填写。首页卡片封面填在 `image` 字段；正文配图请在正文里用 `![图片说明](公开图片直链)` 单独插入。封面不会自动显示在文章正文页。
-2. 运行 `npm run dev`，直接打开 `/blog/my-reading-notes/` 预览草稿。草稿不会出现在正式站点；但仓库是公开的，私密草稿不要推送。
-3. 准备好后把 `isDraft` 改为 `false`，运行 `npm run build`，然后提交并推送到 `main`。GitHub Pages 会先运行同样的构建检查，文章字段不符合要求时会停止部署。
 
 ## 特性
 
