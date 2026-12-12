@@ -124,87 +124,43 @@ const grouppedHeadings = headings.reduce((array, heading) => {
         <Content />
       </div>
 
-      <!-- 文章底部标签 -->
-      {entry.data.tags && entry.data.tags.length > 0 && (
-        <div class="mt-12 pt-8 border-t border-slate-200">
-          <h3 class="text-sm font-black uppercase tracking-wider text-slate-700 mb-4">文章标签</h3>
-          <div class="flex flex-wrap gap-2">
-            {entry.data.tags.map(tag => (
-              <a
-                href={`/tags/${tag}`}
-                data-tag-tone={tagTone(tag)} class="keyword-chip group inline-flex items-center gap-2 px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-600 hover:border-blue-500 hover:text-blue-600 hover:bg-blue-50 transition-all duration-300"
-              >
-                <span class="font-semibold">#{tag}</span>
-                <svg class="w-4 h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </a>
-            ))}
-          </div>
+      <footer class="article-end">
+        <div class="end-actions">
+          <a href="/" class="end-home">← 返回首页</a>
+          <button type="button" data-copy-article class="end-action">复制链接</button>
+          <button type="button" data-share-article hidden class="end-action">分享</button>
         </div>
-      )}
-
-      <!-- 相关文章推荐 -->
-      {relatedPosts.length > 0 && (
-        <div class="mt-16 pt-8 border-t border-slate-200">
-          <h3 class="text-2xl font-black text-slate-900 mb-6">相关文章</h3>
-          <div class="grid gap-6 md:grid-cols-3">
-            {relatedPosts.map(post => (
-              <a
-                href={`/blog/${post.slug}`}
-                class="site-surface group p-5"
-              >
-                <span class="text-[10px] font-black uppercase tracking-wider text-blue-600 mb-3 block">
-                  {post.data.category}
-                </span>
-                <h4 class="text-lg font-bold text-slate-900 mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors">
-                  {post.data.title}
-                </h4>
-                <p class="text-sm text-slate-500 line-clamp-2">
-                  {post.data.description}
-                </p>
-                <div class="mt-4 flex items-center gap-2 text-xs text-slate-400">
-                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <time>
-                    {post.data.pubDate.toLocaleDateString('zh-CN', {
-                      year: 'numeric',
-                      month: 'short',
-                      day: 'numeric',
-                    })}
-                  </time>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <!-- 分享按钮（可选） -->
-      <div class="mt-12 pt-8 border-t border-slate-200">
-        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-          <a
-            href="/"
-            class="inline-flex items-center gap-2 text-slate-600 hover:text-blue-600 transition-colors"
-          >
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
-            </svg>
-            <span class="font-semibold">返回首页</span>
-          </a>
-
-          <div class="flex flex-wrap items-center justify-end gap-2">
-            <button type="button" data-copy-article class="site-icon rounded-lg px-3 py-2 text-sm font-semibold">复制链接</button>
-            <button type="button" data-share-article hidden class="site-icon rounded-lg px-3 py-2 text-sm font-semibold">分享</button>
-          </div>
-        </div>
-        <p data-share-status role="status" class="mt-2 text-right text-sm text-slate-600"></p>
-        <label data-copy-fallback hidden class="mt-2 block text-sm text-slate-700">
+        <p data-share-status role="status" class="end-status"></p>
+        <label data-copy-fallback hidden class="end-copy-fallback">
           请手动复制文章链接
           <input type="url" readonly class="mt-1 w-full rounded border border-slate-300 px-2 py-1" />
         </label>
-      </div>
+        {!!entry.data.tags?.length && (
+          <ul class="end-tags" aria-label="本文全部标签">
+            {entry.data.tags.map(tag => (
+              <li><a href={`/tags/${encodeURIComponent(tag)}/`} data-tag-tone={tagTone(tag)} class="keyword-chip">#{tag}</a></li>
+            ))}
+          </ul>
+        )}
+        {relatedPosts.length > 0 && (
+          <section class="related-reading" aria-labelledby="related-title">
+            <h2 id="related-title">相关文章</h2>
+            <ul>
+              {relatedPosts.map(post => (
+                <li>
+                  <a class="related-link" href={`/blog/${post.slug.split('/').map(encodeURIComponent).join('/')}/`}>
+                    <span>
+                      <span class="related-name">{post.data.title}</span>
+                      <span class="related-description">{post.data.description}</span>
+                    </span>
+                    <span aria-hidden="true" class="related-arrow">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </footer>
     </article>
   </div>
 </MainLayout>
@@ -235,6 +191,34 @@ const grouppedHeadings = headings.reduce((array, heading) => {
     .article-prose :global(h3) { font-size: 1.125rem; line-height: 1.4; }
   }
   .article-prose :global(table) { display: block; max-width: 100%; overflow-x: auto; }
+  .article-end { display:grid; gap: .8rem; margin-top: clamp(1.7rem, 5vw, 3rem); padding-top: .75rem; border-top: 1px solid var(--sky-border); }
+  .end-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.38rem; }
+  .end-home { display:inline-flex; align-items:center; min-height:44px; margin-inline-end:auto; padding-inline:.2rem; color:var(--site-accent); font-weight:700; font-size:.88rem; }
+  .end-action { min-height:44px; padding:.3rem .75rem; border-radius:.55rem; background:var(--sky-wash); color:var(--site-accent); font-size:.85rem; font-weight:700; }
+  .end-action:hover { background:var(--sky-panel); }
+  :is(.end-home,.related-link):hover { text-decoration:underline; text-underline-offset:.16em; }
+  .end-status { font-size:.82rem; color:var(--site-muted); }
+  .end-status:empty { display:none; }
+  .end-copy-fallback:not([hidden]) { display:block; font-size:.82rem; color:var(--site-muted); }
+  .end-tags { display:flex; flex-wrap:wrap; gap:.3rem .45rem; font-size:.76rem; }
+  .related-reading { padding-top:.7rem; border-top:1px solid var(--sky-border); }
+  .related-reading h2 { color:var(--site-ink); font-size:1.06rem; font-weight:800; }
+  .related-reading li + li { border-top:1px solid var(--sky-border); }
+  .related-link { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.75rem 0; color:var(--site-ink); min-height:44px; }
+  .related-name { display:block; font-size:.94rem; font-weight:750; line-height:1.42; overflow-wrap:anywhere; }
+  .related-description { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:1; overflow:hidden; font-size:.8rem; color:var(--site-muted); margin-top:.25rem; }
+  .related-arrow { flex:none; color:var(--site-accent); }
+
+  .article-prose :global(.code-frame) { margin-block:1.3rem; border:1px solid var(--sky-border); border-radius:.9rem; overflow:hidden; min-width:0; }
+  .article-prose :global(.code-toolbar) { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.2rem .6rem; padding-inline:.7rem; min-height:44px; background:var(--sky-wash); }
+  .article-prose :global(.code-language) { color:var(--site-muted); font-size:.78rem; font-weight:700; overflow-wrap:anywhere; }
+  .article-prose :global(.code-copy) { min-height:44px; border-radius:.45rem; padding:0 .5rem; color:var(--site-accent); font-size:.8rem; font-weight:750; white-space:nowrap; }
+  .article-prose :global(.code-copy:hover) { background:var(--sky-panel); }
+  .article-prose :global(.code-copy-status:not(:empty)) { font-size:.81rem; color:var(--site-muted); background:var(--sky-wash); padding:.35rem .7rem; }
+  .article-prose :global(.code-frame > pre) { margin:0; padding:1rem; border-radius:0; box-shadow:none; white-space:pre; overflow-x:auto; }
+  @media (max-width: 639px) {
+    .article-prose :global(pre), .article-prose :global(.code-frame > pre) { padding:.75rem; }
+  }
   /* 目录样式 */
   #toc-sidebar {
     max-height: calc(100vh - 8rem);
@@ -368,6 +352,52 @@ const grouppedHeadings = headings.reduce((array, heading) => {
 </style>
 
 <script>
+  document.querySelectorAll<HTMLPreElement>('.article-prose pre').forEach(pre => {
+    const code = pre.querySelector('code');
+    if (!code || !code.textContent?.trim()) return;
+
+    const frame = document.createElement('div');
+    frame.className = 'code-frame';
+    const toolbar = document.createElement('div');
+    toolbar.className = 'code-toolbar';
+    const language = document.createElement('span');
+    language.className = 'code-language';
+    const hint = (pre.dataset.language ?? [...code.classList].find(name => name.startsWith('language-'))?.slice(9) ?? '').trim();
+    language.textContent = hint && !['text', 'plaintext'].includes(hint) ? hint : '代码';
+
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'code-copy';
+    copy.textContent = '复制代码';
+    const state = document.createElement('div');
+    state.className = 'code-copy-status';
+    state.setAttribute('role', 'status');
+    toolbar.append(language, copy);
+    pre.before(frame);
+    frame.append(toolbar, pre, state);
+
+    let reset: number | undefined;
+    copy.addEventListener('click', async () => {
+      window.clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        state.textContent = '代码已复制';
+      } catch {
+        const selection = window.getSelection();
+        if (selection) {
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          state.textContent = '已选中代码，请手动复制';
+        } else {
+          state.textContent = '无法自动复制，请长按或选中代码后复制';
+        }
+      }
+      reset = window.setTimeout(() => { state.textContent = ''; }, 3000);
+    });
+  });
+
   const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-article]');
   const shareButton = document.querySelector<HTMLButtonElement>('[data-share-article]');
   const shareStatus = document.querySelector<HTMLElement>('[data-share-status]');
