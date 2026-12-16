@@ -5,7 +5,6 @@ description: "记录 Codex Windows 桌面端卡在「设置未完成」、权限
 category: "技术"
 tags: ["Codex", "Windows", "故障排查"]
 isDraft: false
-image: "/images/blog/codex-windows-sandbox-troubleshooting.webp"
 ---
 
 记录日期为 2026 年 12 月 17 日。适用环境为 Windows 11 企业版（26100），桌面应用包 OpenAI.Codex 26.1209.2770.0。
