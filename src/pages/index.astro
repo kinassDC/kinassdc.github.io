@@ -207,6 +207,10 @@ const shelfDestinations = posts.filter(post => post.slug !== featured?.slug).map
   .archive-link:hover, .home-entry-link:hover .post-title { text-decoration:underline !important; text-underline-offset:.24em; }
   .home-shell a:focus-visible, .home-shell button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
   .home-post-grid { align-items:start; gap:.9rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  @media (width > 640px) {
+    .home-post-grid[data-masonry] { grid-auto-rows:1px; row-gap:0; }
+    .home-post-grid[data-masonry] > .home-entry { grid-row-end:span var(--entry-rows, 1); }
+  }
   .home-entry, .home-entry:hover { padding:0; background:var(--card-surface); border-color:var(--line); transform:none; box-shadow:none; overflow-wrap:anywhere; }
   .home-entry:hover { border-color:#9ac9ea; }
   .home-entry .home-entry-content, .home-entry:hover .home-entry-content { background:none; padding:clamp(.95rem,2vw,1.35rem); }
@@ -421,6 +425,37 @@ const shelfDestinations = posts.filter(post => post.slug !== featured?.slug).map
     return clone;
   };
 
+  // Keep the article DOM in publication order while packing each card into the first available column.
+  const desktopCards = window.matchMedia('(width > 640px)');
+  const cardsIn = (container: ParentNode) => container.querySelectorAll<HTMLElement>('.home-entry');
+  const measureCards = (cards: Iterable<HTMLElement>) => {
+    if (!grid || !desktopCards.matches) return;
+    const gap = Number.parseFloat(getComputedStyle(grid).columnGap) || 0;
+    for (const card of cards) {
+      const rows = String(Math.max(1, Math.ceil(card.getBoundingClientRect().height + gap)));
+      if (card.style.getPropertyValue('--entry-rows') !== rows) {
+        card.style.setProperty('--entry-rows', rows);
+      }
+    }
+  };
+  const cardObserver = typeof ResizeObserver === 'function'
+    ? new ResizeObserver(entries => measureCards(entries.map(entry => entry.target as HTMLElement)))
+    : null;
+
+  if (grid && cardObserver) {
+    const layout = () => {
+      if (!desktopCards.matches) {
+        grid.removeAttribute('data-masonry');
+        return;
+      }
+      measureCards(cardsIn(grid));
+      grid.setAttribute('data-masonry', '');
+    };
+    cardsIn(grid).forEach(card => cardObserver.observe(card, { box: 'border-box' }));
+    desktopCards.addEventListener('change', layout);
+    layout();
+  }
+
   if (grid && button && buttonText && status && template) {
     let nextPage = 2;
     button.classList.remove('hidden');
@@ -434,7 +469,12 @@ const shelfDestinations = posts.filter(post => post.slug !== featured?.slug).map
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data: PostsResponse = await response.json();
         const cards = data.posts.filter(post => post.slug !== grid.dataset.featuredSlug).map(post => createCard(template, post));
+        const newEntries = cards.flatMap(card => Array.from(cardsIn(card)));
         grid.append(...cards);
+        if (cardObserver) {
+          measureCards(newEntries);
+          newEntries.forEach(card => cardObserver.observe(card, { box: 'border-box' }));
+        }
         nextPage += 1;
         status.textContent = cards.length ? `已加载 ${cards.length} 篇文章。` : (data.hasNext ? '可以继续加载。' : '没有更多文章了。');
         if (!data.hasNext) button.classList.add('hidden');
